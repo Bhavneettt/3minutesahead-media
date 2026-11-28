@@ -1,0 +1,45 @@
+# Platform 9: series bible and five-part outline
+
+Series 2 on @3minutes.ahead. Same CCTV world as Camera Three, a new place and a new rule, five parts, one each night at 9 PM IST.
+
+## Premise
+A night-shift CCTV operator at a metro station watches a train arrive at Platform 9 at 3:03 AM. The last train left at 11:40. The timetable has never had a 3:03.
+
+## Narrator
+A man in his thirties on the station's control-room night shift. He is precise, keeps a logbook, and speaks in timestamps. He is not the Camera Three narrator: a new voice (Kokoro `am_michael` or `bm_george`, tested before rendering).
+
+## Setting anchor
+- An underground island platform with yellow tactile strips, columns, a platform clock, and a tunnel mouth at each end.
+- The control room: a wall of monitors and a red logbook.
+
+## Prop anchor
+The train's front destination board. It is blank until Part 4, when it shows the narrator's home station.
+
+## Rules of the weirdness
+1. The 3:03 only appears on camera. On the platform in person, there is nothing.
+2. Every night it stays one second longer than the night before.
+3. Its doors open for whoever is standing closest to the yellow line.
+
+## Secret (revealed in Part 5)
+The train collects the people the station's cameras have recorded most. The narrator has been on more footage than anyone in the building.
+
+## Universe tie-in
+In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage for one frame. It's never mentioned in the narration. Viewers will find it.
+
+## Outline
+
+| Part | Hook formula | Beat | Cliffhanger |
+|---|---|---|---|
+| 1 | Number | "The last train leaves at 11:40. At 3:03, camera nine showed another one arrive." He checks the timetable and the platform in person, and finds nothing there. | On the replay, the train's doors open, and someone on the platform steps in: a station cleaner who is supposed to be upstairs. |
+| 2 | Broken rule | Rule: never go down to the platforms after the gates close. He goes down to find the cleaner. The platform is empty and the clock reads 3:02. | The clock ticks to 3:03 and the tunnel lights come on, one at a time, towards him. |
+| 3 | Quiet escalation | Nothing arrives while he's there in person, but the cameras record it, and it stayed one second longer than last night. He finds the cleaner's ID card on the yellow line. | Back on the monitors, the last carriage's window shows the cleaner sitting inside, looking up at camera nine. (The yellow raincoat is sitting two seats behind, unmentioned.) |
+| 4 | Found object | His own staff card is missing from his lanyard. The logbook has an entry for tomorrow in his handwriting. | The 3:03's destination board lights up for the first time with the name of his home station. |
+| 5 | Countdown | Reveal: the train takes whoever the cameras have filmed most, which is him. He spends the night switching every camera off, one by one. | Camera nine is the only one he can't turn off. It shows him standing on the yellow line at 3:03, and he's in the control room. |
+
+**Season sting for the end card:** "WHO'S ON THE YELLOW LINE?|FOLLOW FOR WHAT'S NEXT"
+
+## Production notes
+- **New sets for the renderer:** an island platform (columns, track bed as a lowered floor, tactile-strip textures, tunnel mouths as dark boxes), a train (boxes with lit window bands and a destination board), and a control room (reuse the monitor wall from scene 3).
+- **New sounds:** a distant train rumble growing, door-chime tones (original, not any real metro's chime), tunnel wind, and the platform clock tick.
+- **Reuse:** OSD overlays (CAM 09 PLATFORM 9), the pipeline, captions, sound mixing and the posting flow are all unchanged.
+- **Production rhythm:** build sets and Part 1 first, show you, then render Parts 2–5 as a batch, so a whole series is ready before Part 1 goes live.
