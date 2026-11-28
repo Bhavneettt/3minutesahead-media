@@ -1,8 +1,14 @@
 {
  "2026-11-28": {
   "title": "Camera Three Part 1",
-  "status": "handled in the setup chat (scheduled there)",
-  "time_ist": "21:00"
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/part01.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/part01.jpg",
+  "caption": "I watched myself walk to my car. I never left the booth.\n\nCamera Three is a horror story told through CCTV footage, one part every night. Part 2 drops tomorrow at 9 PM IST. Follow so you don't miss it.\n\nOriginal fiction, AI-narrated.\n\nSend this to someone who works nights.",
+  "first_comment": "Who's coming down the stairs: her, or the one on camera? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "time_ist": "21:00",
+  "status": "queued",
+  "note": "Owner already approved this in the setup chat; still confirm with a yes."
  },
  "2026-11-29": {
   "title": "Camera Three Part 2",
