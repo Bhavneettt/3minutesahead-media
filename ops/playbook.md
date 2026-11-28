@@ -38,6 +38,7 @@
 
 ## Hashtags
 Hashtags go in the first comment, never the caption, until a caption with `#` has been verified to display correctly through the Composio tool.
+- 2026-11-28 (Part 1): first comment with a plain `#` (no %23 encoding) posted via INSTAGRAM_POST_IG_MEDIA_COMMENTS and read back intact, all 5 tags. Use plain `#` in comments. (The tool's description claims a 4-hashtag limit for comments, but 5 went through.)
 
 ## Learnings log (the Sunday report appends here; newest first)
 - 2026-11-28: Account launched. Baseline: 0 followers. Part 1 at 9 PM IST.
