@@ -8,7 +8,8 @@
   "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
   "time_ist": "21:00",
   "status": "queued",
-  "note": "Owner already approved this in the setup chat; still confirm with a yes."
+  "pre_approved": true,
+  "approved_note": "Owner replied yes in the main chat at 19:36 IST on 2026-11-28, for tonight's 21:00 post only."
  },
  "2026-11-29": {
   "title": "Camera Three Part 2",
