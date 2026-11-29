@@ -41,4 +41,8 @@ Hashtags go in the first comment, never the caption, until a caption with `#` ha
 - 2026-11-28 (Part 1): first comment with a plain `#` (no %23 encoding) posted via INSTAGRAM_POST_IG_MEDIA_COMMENTS and read back intact, all 5 tags. Use plain `#` in comments. (The tool's description claims a 4-hashtag limit for comments, but 5 went through.)
 
 ## Learnings log (the Sunday report appends here; newest first)
+- 2026-11-29 (week 1 report, `ops/reports/2026-11-29.md`): Part 1 after 14h: 183 views, 152 reach, 6 likes, 1 viewer comment, 0 shares, 1 save, average watch 10.5s of 57.3s (18%), 3s skip rate 44.7%. Followers 0 → 2. Watch time and sends are the bottlenecks. Timing test rule not met, so 9 PM IST holds. Three changes to test this week:
+  1. HOOK: put the impossible thing in frame 0. Show the feed timestamp (02:17) beside her watch (02:14), the figure filling a third of the frame, and on-screen text "this camera is 3 minutes ahead". No "PART X" label in the first 3s (keep it on the cover). Test it as a Part 1 re-cut trial reel and on the Sunday Case File. Pass: 3s skip rate under 35% and average watch 15s or more.
+  2. SENDS: the share prompt becomes caption line 2 (straight after the hook), plus a 1.5s on-screen card at the cliffhanger beat: "send this to the friend who'd check the cameras". Pass: sends per reach of 1% or more on at least 2 posts this week (was 0%).
+  3. LENGTH: new standalone pieces (Case Files, the next series) run 35–40s, with a second anomaly at 6–8s (timestamp jump, the figure moves, a sound cue) because viewers drop at about 10s. Pass: average watch of 40% of length or more (was 18%).
 - 2026-11-28: Account launched. Baseline: 0 followers. Part 1 at 9 PM IST.
