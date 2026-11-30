@@ -40,6 +40,7 @@
 Hashtags go in the first comment, never the caption, until a caption with `#` has been verified to display correctly through the Composio tool.
 - 2026-11-28 (Part 1): first comment with a plain `#` (no %23 encoding) posted via INSTAGRAM_POST_IG_MEDIA_COMMENTS and read back intact, all 5 tags. Use plain `#` in comments. (The tool's description claims a 4-hashtag limit for comments, but 5 went through.)
 - 2026-11-29 (Part 2): plain `#` again, all 5 tags read back intact. Confirmed: plain `#` works in comments.
+- 2026-11-30 (Part 3): plain `#` again, all 5 tags read back intact.
 
 ## Learnings log (the Sunday report appends here; newest first)
 - 2026-11-29 (week 1 report, `ops/reports/2026-11-29.md`): Part 1 after 14h: 183 views, 152 reach, 6 likes, 1 viewer comment, 0 shares, 1 save, average watch 10.5s of 57.3s (18%), 3s skip rate 44.7%. Followers 0 → 2. Watch time and sends are the bottlenecks. Timing test rule not met, so 9 PM IST holds. Three changes to test this week:
