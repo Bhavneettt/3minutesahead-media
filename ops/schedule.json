@@ -40,8 +40,8 @@
   "first_comment": "Which text do you trust: the first one or the second? 👇",
   "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
   "time_ist": "21:00",
-  "status": "skipped - no approval in window",
-  "approved_note": "Approval asked at 20:55 IST on 2026-12-01; owner's yes arrived at 21:14 IST, after the 21:00 cutoff. Not published. Container 18121194602278035 was created but never published."
+  "status": "posted",
+  "approved_note": "Approval asked at 20:55 IST; owner's yes arrived at 21:14 IST (after the 21:00 window), so the slot was first marked skipped. Owner then replied 'Continue to post today' in the same session; published at 21:15 IST instead of 21:00."
  },
  "2026-12-02": {
   "title": "Camera Three Part 5",
