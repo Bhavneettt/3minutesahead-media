@@ -30,6 +30,7 @@
   - Once there are ~100 followers, read Insights > Most active times and move to the follower peak.
 
 ## Weekly routine
+- Posting approval (owner, 2026-12-01): no approval needed. The nightly task posts the queued reel automatically at 9 PM IST. To skip a day, the owner tells Claude in any chat, and that date's entry in ops/schedule.json gets a status other than "queued" (e.g. "hold - owner said don't post"). The task checks this again just before publishing.
 - Monday to Friday: one part of the current series each night at 9 PM IST.
 - Saturday: full cut of that series, under 3:00.
 - Sunday: a standalone Case File, plus the weekly report (ig-audit method: outlier multiple, non-follower reach, sends per reach).
