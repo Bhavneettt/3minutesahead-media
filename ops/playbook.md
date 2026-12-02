@@ -43,6 +43,7 @@ Hashtags go in the first comment, never the caption, until a caption with `#` ha
 - 2026-11-29 (Part 2): plain `#` again, all 5 tags read back intact. Confirmed: plain `#` works in comments.
 - 2026-11-30 (Part 3): plain `#` again, all 5 tags read back intact.
 - 2026-12-01 (Part 4): plain `#` again, all 5 tags read back intact. (Posted 21:15 IST, not 21:00, after a late approval; note this when comparing timing.)
+- 2026-12-02 (Part 5): plain `#` again, all 5 tags read back intact. First automatic 21:00 IST post (no approval step).
 
 ## Learnings log (the Sunday report appends here; newest first)
 - 2026-11-29 (week 1 report, `ops/reports/2026-11-29.md`): Part 1 after 14h: 183 views, 152 reach, 6 likes, 1 viewer comment, 0 shares, 1 save, average watch 10.5s of 57.3s (18%), 3s skip rate 44.7%. Followers 0 → 2. Watch time and sends are the bottlenecks. Timing test rule not met, so 9 PM IST holds. Three changes to test this week:
