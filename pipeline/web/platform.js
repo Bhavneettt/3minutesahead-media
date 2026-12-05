@@ -112,7 +112,7 @@ export function makePlatform() {
   // tunnel lights for track A, +x tunnel (train arrives from here)
   const tunLights = [];
   for (let i = 0; i < 10; i++) {
-    const x = L + 6 + i * 10;
+    const x = L + 6 + i * 5;
     const m = emis(0xffffff, 0);
     const b = box(W, 0.5, 0.25, 0.12, m, x, 2.6, 9.75);
     const gl = glow(W, 0xdfffe6, 2.6, x, 2.6, 9.55, 0);
@@ -158,8 +158,9 @@ export function makePlatform() {
     g.lineWidth = 12; for (let x = 0; x <= 512; x += 92) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
   });
   gateT.tex.wrapS = gateT.tex.wrapT = THREE.RepeatWrapping; gateT.tex.repeat.set(1.4, 1.0);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, STAIR.w * 2 + 0.3, 16), lam(0x3c3e3a)); drum.rotation.x = Math.PI / 2; drum.position.set(GATE_X, 2.62, 0);
   const gate = new THREE.Mesh(new THREE.PlaneGeometry(STAIR.w * 2 + 0.3, 2.7), new THREE.MeshLambertMaterial({ map: gateT.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, color: 0xbfbfb8 }));
-  gate.rotation.y = Math.PI / 2; gate.position.set(GATE_X, 1.35, 0); W.add(gate);
+  gate.rotation.y = Math.PI / 2; gate.position.set(GATE_X, 1.35, 0); W.add(gate); W.add(drum);
   boxMM(W, lam(0x555752), GATE_X - 0.08, 2.7, -STAIR.w - 0.2, GATE_X + 0.08, 2.95, STAIR.w + 0.2);
   for (const s of [1, -1]) boxMM(W, lam(0x555752), GATE_X - 0.08, 0, s * (STAIR.w + 0.05), GATE_X + 0.08, 2.95, s * (STAIR.w + 0.25));
   const gateSign = canvasTex(256, 96, (g) => { g.fillStyle = '#b01e1e'; g.fillRect(0, 0, 256, 96); g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.fillText('NO ENTRY', 128, 44); g.font = 'bold 22px sans-serif'; g.fillText('PLATFORM CLOSED', 128, 78); });
@@ -178,7 +179,7 @@ export function makePlatform() {
   }
   const clockGlow = glow(clockG, 0xffffff, 1.8, -0.2, 0, 0, 0.12);
   function drawClock(ts) { // ts seconds after 03:00:00
-    const g = clock.g; const sec = Math.floor(ts % 60); const min = (ts / 60) % 60; const hr = 3 + ts / 3600;
+    const g = clock.g; const sec = Math.floor(ts % 60); const fr = ts % 60; const min = (Math.floor(ts / 60) + (fr < 0.12 ? -0.25 * (1 - fr / 0.12) * Math.sin(fr / 0.12 * Math.PI) : 0)) % 60; const hr = 3 + Math.floor(ts / 60) / 60;
     g.fillStyle = '#f1f1ea'; g.fillRect(0, 0, 256, 256);
     g.save(); g.translate(128, 128);
     for (let i = 0; i < 60; i++) { g.save(); g.rotate(i * Math.PI / 30); g.fillStyle = '#111'; const big = i % 5 === 0; g.fillRect(-(big ? 4 : 1.5), -118, big ? 8 : 3, big ? 22 : 9); g.restore(); }
@@ -199,17 +200,27 @@ export function makePlatform() {
     const f = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.62), new THREE.MeshBasicMaterial({ map: board.tex }));
     f.rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2; f.position.x = s * 0.16; boardG.add(f);
   }
-  glow(boardG, 0xffb000, 3.2, -0.4, 0, 0, 0.18);
-  function drawBoard(ts, t) {
+  glow(boardG, 0xffb000, 3.2, -0.4, 0, 0, 0.09);
+  const board2 = boardG.clone(); board2.position.set(28, 4.25, 2.6); W.add(board2);
+  const GARB = '#%&@$*+=?/<>0123456789ABCDEFGHJKLMNPRSTUVWXYZ';
+  function drawBoard(ts, t, bo = {}) {
     const g = board.g; g.fillStyle = '#060300'; g.fillRect(0, 0, 512, 128);
     g.font = 'bold 34px "Share Tech Mono", monospace'; g.fillStyle = '#ffae1a';
     g.fillText('PLATFORM 9', 14, 44);
     const hh = Math.floor(3 + ts / 3600), mm = Math.floor((ts / 60) % 60);
     g.textAlign = 'right'; g.fillText(`0${hh}:${String(mm).padStart(2, '0')}`, 498, 44); g.textAlign = 'left';
-    const msg = 'SERVICE ENDED  -  LAST TRAIN DEPARTED 23:40  -  DO NOT CROSS THE YELLOW LINE  -  ';
     g.save(); g.beginPath(); g.rect(0, 64, 512, 64); g.clip();
-    const w = g.measureText(msg).width; const off = (t * 110) % w;
-    g.fillText(msg + msg, 14 - off, 104); g.restore();
+    if (bo.flick > 0) {
+      let str = ''; for (let k = 0; k < 24; k++) str += GARB[Math.floor(hash(Math.floor(t * 24) * 31 + k) * GARB.length)];
+      if (hash(Math.floor(t * 24) * 7.1) < 0.8) g.fillText(str, 14, 104);
+    } else if (bo.mode === 'next') {
+      if ((t % 0.9) < 0.65) { g.fillText('NEXT TRAIN', 14, 104); g.textAlign = 'right'; g.fillText('03:03', 498, 104); g.textAlign = 'left'; }
+    } else {
+      const msg = 'SERVICE ENDED  -  LAST TRAIN DEPARTED 23:40  -  DO NOT CROSS THE YELLOW LINE  -  ';
+      const w = g.measureText(msg).width; const off = (t * 110) % w;
+      g.fillText(msg + msg, 14 - off, 104);
+    }
+    g.restore();
     // dot-matrix mask
     g.fillStyle = 'rgba(6,3,0,0.55)';
     for (let y = 0; y < 128; y += 4) g.fillRect(0, y, 512, 1.5);
@@ -317,17 +328,24 @@ export function makePlatform() {
     tl1.intensity = tl2.intensity = train.visible ? 4 + dO * 18 : 0;
     // tunnel lights: switch on far->near just before arrival, off after departure
     tunLights.forEach((l, i) => {
-      const on = showTrain && ts > A0 + (9 - i) * 0.055 - 0.05 && ts < DEP + 9 ? 1 : 0;
+      let on = showTrain && ts > A0 + (9 - i) * 0.055 - 0.05 && ts < DEP + 9 ? 1 : 0;
+      if (o.tunnel) on = o.tunnel(i);
       const fl = on ? 0.85 + 0.15 * hash(Math.floor(t * 30) + i) : 0;
       l.m.emissiveIntensity = 2.2 * fl; l.gl.material.opacity = 0.75 * fl;
     });
     // fluorescent flicker
     const f = hash(Math.floor(t * 30) * 0.37);
     const flick = (f > 0.82 ? 0.15 : 1) * (vnoise(t * 3, 9) > 0.55 ? 0.3 : 1);
-    flickM.emissiveIntensity = 1.6 * flick; flickGlow.material.opacity = 0.35 * flick;
-    if (o.lightsLevel !== undefined) lights.forEach(l => l.intensity = 26 * o.lightsLevel);
+    const tubeLv = o.tubes ?? 1;
+    tubeM.emissiveIntensity = 1.6 * tubeLv;
+    flickM.emissiveIntensity = 1.6 * flick * tubeLv; flickGlow.material.opacity = 0.35 * flick * tubeLv;
+    lights.forEach(l => l.intensity = 26 * tubeLv * (o.lightsLevel ?? 1));
+    // gate: 0 closed .. 1 rolled up
+    const go = clamp(o.gateOpen ?? 0) * 0.93;
+    gate.scale.y = 1 - go; gate.position.y = 2.7 - 2.7 * (1 - go) / 2;
+    gateT.tex.repeat.y = 1 - go; gateT.tex.offset.y = go;
     // clock & board
-    drawClock(ts); drawBoard(ts, t);
+    drawClock(o.clockTs ?? ts); drawBoard(ts, t, o.board || {});
     // Meera
     meera.root.visible = !!o.meera && showTrain && ts > 199 && ts < DCLOSE + 0.4;
     if (meera.root.visible) {

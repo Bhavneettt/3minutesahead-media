@@ -27,7 +27,7 @@ const srv = http.createServer((req, res) => {
   page.on('pageerror', e => console.log('[pageerror]', e.message));
   await page.goto(`http://127.0.0.1:${port}/web/index.html`);
   await page.waitForFunction(() => window.__ready && window.setup, null, { timeout: 60000 });
-  const info = await page.evaluate((u) => window.setup(u), `/build/${id}/timing.json`);
+  const info = await page.evaluate(([u, pid]) => window.setup(u, pid), [`/build/${id}/timing.json`, id]);
   fs.writeFileSync(path.join(OUT, 'cues.json'), JSON.stringify({ dur: info.dur, cues: info.cues, shots: info.shots }, null, 1));
   console.log('duration', info.dur.toFixed(2), 'shots', info.shots.length);
 

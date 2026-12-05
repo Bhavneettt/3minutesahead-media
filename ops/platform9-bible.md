@@ -45,6 +45,7 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - **Production rhythm:** build sets and Part 1 first, show you, then render Parts 2–5 as a batch, so a whole series is ready before Part 1 goes live.
 
 ## Production status
+- 2026-12-06: Part 2 rendered: `reels/p9-part02.mp4`, `covers/p9-part02.jpg`; post copy in `pipeline/parts/p9_part2.json`. Shots per part now live in `pipeline/web/parts/<id>.js`. Still nothing queued.
 - 2026-12-05: Pipeline rebuilt in `pipeline/` (see its README). Part 1 rendered: `reels/p9-part01.mp4` (48s), `covers/p9-part01.jpg`. Waiting for the owner's OK on Part 1 before rendering Parts 2–5 and queueing the series. Draft caption, first comment and hashtags are in `pipeline/parts/p9_part1.json`. Nothing is queued in `ops/schedule.json` yet.
 
 ## Continuity ledger after Part 1
@@ -57,3 +58,13 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - Playback: the doors opened at 03:03:20. Meera, the night cleaner (hi-vis vest, "CLEANING" on the back, hair in a bun), walked out from behind a column to the yellow line, paused, and stepped in. She never looked at the camera; save that for Part 3.
 - Live CAM 02 (concourse) at 03:10: her yellow mop bucket and a wet-floor sign, but no Meera. The mop fell over by itself and the light above it flickered out.
 - End card: "WHERE DID MEERA GO? / FOLLOW FOR PART 2".
+
+## Continuity ledger after Part 2
+- Hook formula used: Broken rule ("There's one rule on night shift. Never go down to the platforms after the gates close.").
+- Same night. At 03:12:40 (cameras and his watch) he rolled up the gate at the bottom of the stairs and walked onto Platform 9 towards the far (+x) tunnel, the one the 3:03 came out of.
+- Both platform boards (one at each end) glitched at about 03:12:47 and changed from "SERVICE ENDED" to a blinking "NEXT TRAIN 03:03". The board clocks still read 03:12.
+- He stopped on the yellow line about two-thirds of the way down and called "Meera?". The echo came back from the tunnel twice, the second one slightly lower.
+- The platform clock read 03:02:5x while his watch (digital, "SAT", 03:13) was right. He watched the second hand climb, and the clock jumped to 03:03.
+- At 03:03 on the platform clock, the tunnel lights came on one at a time from deep in the tunnel towards the mouth. He backed away along the yellow line, and the platform's own lights flickered and went out.
+- No CCTV angle showed the platform at the clock's 3:03. What the cameras recorded while he was down there is Part 3's reveal.
+- End card: "WOULD YOU HAVE RUN? / FOLLOW FOR PART 3".

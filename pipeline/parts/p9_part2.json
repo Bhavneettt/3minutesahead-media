@@ -1,0 +1,31 @@
+{
+ "id": "p9_part2",
+ "series": "PLATFORM 9",
+ "part": 2,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {"id": "L1",  "say": "There's one rule on night shift.", "show": "There's one rule on night shift.", "gap": 0.2},
+  {"id": "L2",  "say": "Never go down to the platforms after the gates close.", "show": "Never go down to the platforms after the gates close.", "gap": 0.4},
+  {"id": "L3",  "say": "At three twelve, I opened the gate and went down to find Meera.", "show": "At 3:12, I opened the gate and went down to find Meera.", "gap": 0.35},
+  {"id": "L4",  "say": "The board had changed. Next train, three oh three.", "show": "The board had changed. Next train, 3:03.", "gap": 0.2},
+  {"id": "L5",  "say": "That was nine minutes ago.", "show": "That was nine minutes ago.", "gap": 0.4},
+  {"id": "L6",  "say": "I called her name.", "show": "I called her name.", "gap": 0.25},
+  {"id": "L7",  "say": "Meera?", "show": "Meera?", "gap": 1.5},
+  {"id": "L8",  "say": "It came back from the tunnel. Twice.", "show": "It came back from the tunnel. Twice.", "gap": 0.45},
+  {"id": "L9",  "say": "Then I looked at the platform clock. It said three oh two.", "show": "Then I looked at the platform clock. It said 3:02.", "gap": 0.3},
+  {"id": "L10", "say": "My watch said three thirteen.", "show": "My watch said 3:13.", "gap": 0.4},
+  {"id": "L11", "say": "I watched the second hand climb.", "show": "I watched the second hand climb.", "gap": 0.8},
+  {"id": "L12", "say": "Three oh three.", "show": "3:03.", "gap": 0.6},
+  {"id": "L13", "say": "At the far end, the tunnel lights came on.", "show": "At the far end, the tunnel lights came on.", "gap": 0.35},
+  {"id": "L14", "say": "One at a time. Coming towards me.", "show": "One at a time. Coming towards me.", "gap": 0.0}
+ ],
+ "post": {
+  "title": "Platform 9 Part 2",
+  "caption": "There's one rule on night shift: never go down to the platforms after the gates close. I went down anyway.\nSend this to someone who'd go down there.\n\nPlatform 9, Part 2. A horror story told through a metro station's CCTV, one part every night at 9 PM IST. Start from Part 1 on the profile.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Would you have run, or waited to see what came out? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-part02.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-part02.jpg"
+ }
+}

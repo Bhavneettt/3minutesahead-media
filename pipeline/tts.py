@@ -11,7 +11,7 @@ from kokoro_onnx import Kokoro
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 24000
 
-SPOKEN = {"3:03": "three oh three", "3:04": "three oh four", "11:40": "eleven forty",
+SPOKEN = {"3:03": "three oh three", "3:04": "three oh four", "11:40": "eleven forty", "3:02": "three oh two", "3:12": "three twelve", "3:13": "three thirteen",
           "20": "twenty", "9": "nine"}
 
 

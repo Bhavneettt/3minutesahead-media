@@ -234,3 +234,54 @@ export function makeConcourse() {
   }
   return { scene, update };
 }
+
+// ---------------------------------------------------------------- wristwatch insert (his own watch, real time)
+export function makeWatch() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x030403);
+  scene.add(new THREE.HemisphereLight(0x9fb0a6, 0x101010, 0.5));
+  const key = new THREE.PointLight(0xe8f4ea, 6, 4, 1.4); key.position.set(0.3, 1.2, 0.6); scene.add(key);
+  // out-of-focus platform lights behind (bokeh)
+  const bokeh = [];
+  for (let i = 0; i < 14; i++) {
+    const s = glow(scene, i % 4 === 0 ? 0xffc060 : 0xdfffe8, 0.5 + hash(i) * 0.7, (hash(i + 1) - 0.5) * 3.2, 0.4 + hash(i + 2) * 2.2, -2.5 - hash(i + 3) * 2, 0.22 + hash(i + 4) * 0.2);
+    bokeh.push(s);
+  }
+  const arm = new THREE.Group(); scene.add(arm);
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.7, 16), lam(0x26303d)); sleeve.rotation.z = Math.PI / 2; sleeve.position.x = 0.48; arm.add(sleeve);
+  const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.058, 0.32, 16), lam(0x8a6650)); wrist.rotation.z = Math.PI / 2; wrist.position.x = 0.0; arm.add(wrist);
+  const hand = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.11), lam(0x8a6650)); hand.position.set(-0.24, -0.005, 0); arm.add(hand);
+  const strap = new THREE.Mesh(new THREE.CylinderGeometry(0.061, 0.061, 0.045, 20), lam(0x111111)); strap.rotation.z = Math.PI / 2; strap.position.x = 0.04; arm.add(strap);
+  const caseM = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.022, 0.07), lam(0x2b2d2c)); caseM.position.set(0.04, 0.062, 0); arm.add(caseM);
+  const lcd = canvasTex(256, 192);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.045), new THREE.MeshLambertMaterial({ map: lcd.tex, emissive: 0xffffff, emissiveMap: lcd.tex, emissiveIntensity: 0.2 }));
+  face.rotation.x = -Math.PI / 2; face.position.set(0.04, 0.0735, 0); arm.add(face);
+  for (const z of [-0.036, 0.036]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.01, 0.008), lam(0x777777)); b.position.set(0.04 + (z > 0 ? 0.02 : -0.02), 0.062, z); arm.add(b); }
+  function seg(g, ch, x, y, w, h, on, off) { // 7-segment digit
+    const S = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcfgd' }[ch] || '';
+    const th = w * 0.18;
+    const R = { a: [x + th, y, w - 2 * th, th], d: [x + th, y + h - th, w - 2 * th, th], g: [x + th, y + h / 2 - th / 2, w - 2 * th, th], f: [x, y + th, th, h / 2 - th], b: [x + w - th, y + th, th, h / 2 - th], e: [x, y + h / 2, th, h / 2 - th], c: [x + w - th, y + h / 2, th, h / 2 - th] };
+    for (const k in R) { g.fillStyle = S.includes(k) ? on : off; g.fillRect(...R[k]); }
+  }
+  function draw(ts, light) {
+    const g = lcd.g; const bg = light ? '#7fe0a0' : '#8f9a88';
+    g.fillStyle = bg; g.fillRect(0, 0, 256, 192);
+    const on = '#0d140f', off = light ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.07)';
+    const s = Math.floor(ts), hh = 3 + Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60;
+    const d = [Math.floor(hh / 10), hh % 10, Math.floor(mm / 10), mm % 10];
+    const xs = [16, 66, 136, 186];
+    d.forEach((v, i) => seg(g, String(v), xs[i], 54, 40, 84, on, off));
+    g.fillStyle = (ts % 1) < 0.5 ? on : off; g.fillRect(118, 78, 9, 9); g.fillRect(118, 108, 9, 9);
+    seg(g, String(Math.floor(ss / 10)), 176, 150, 18, 34, on, off); seg(g, String(ss % 10), 200, 150, 18, 34, on, off);
+    g.fillStyle = on; g.font = 'bold 22px sans-serif'; g.fillText('SAT', 16, 34); g.fillText('AM', 200, 34);
+    lcd.tex.needsUpdate = true;
+    face.material.emissiveIntensity = light ? 0.9 : 0.15;
+  }
+  function update(t, lt, ts) {
+    const up = easeInOut(clamp(lt / 0.45));
+    arm.position.set(0.02, lerp(-0.25, 0, up) + vnoise(t * 1.4, 2) * 0.006, lerp(0.15, 0, up));
+    arm.rotation.set(lerp(-0.5, -0.25, up) + vnoise(t, 3) * 0.02, 0.15, lerp(0.3, 0.05, up));
+    draw(ts, lt > 0.55);
+    bokeh.forEach((b, i) => { b.material.opacity = (0.22 + hash(i + 4) * 0.2) * (0.85 + 0.15 * Math.sin(t * 3 + i)); });
+  }
+  return { scene, update, face };
+}

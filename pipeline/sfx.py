@@ -220,6 +220,95 @@ def s_riser(d=1.8):
     return norm(x, 0.45)
 
 
+# ---- Part 2 additions
+def s_gate_roll(d):
+    t = tt(d); x = np.zeros(N(d))
+    rate = np.interp(t, [0, 0.3, d - 0.3, d], [6, 22, 22, 4])        # lattice slats passing the drum
+    ph = np.cumsum(rate) / SR; hits = np.where(np.diff(np.floor(ph), prepend=0) > 0)[0]
+    for h in hits:
+        m = s_metal_hit(0.25 + 0.2 * rng.random())[:N(0.25)]
+        x[h:h + len(m)] += m[:len(x) - h]
+    motor = filt(signal.sawtooth(2 * np.pi * 95 * t), 'bp', [80, 900]) * 0.25 * adsr(d, 0.1, 0.2)
+    return reverb(norm(x + motor, 0.7), 1.6, 0.4)
+
+def s_warn_beep(d, period=0.8):
+    out = np.zeros(N(d + 0.3)); k = 0
+    while k * period < d:
+        bd = 0.18; tb = tt(bd); bp = np.sign(np.sin(2 * np.pi * 1450 * tb)) * adsr(bd, 0.005, 0.02)
+        i = N(k * period); out[i:i + N(bd)] += filt(bp, 'lp', 4000) * 0.4; k += 1
+    return reverb(out, 1.5, 0.45)
+
+def s_board_flip(d):
+    t = tt(d); x = np.zeros(N(d))
+    for k in range(int(d * 70)):
+        i = int(rng.random() * (N(d) - 400)); c = s_click(900 + rng.random() * 2500, 0.3); x[i:i + len(c)] += c[:len(x) - i]
+    buzz = filt(signal.sawtooth(2 * np.pi * 120 * t), 'bp', [100, 3000]) * 0.15 * (rng.random(N(d)) > 0.3)
+    return norm(x + buzz, 0.5)
+
+def s_board_hum(d):
+    t = tt(d); return norm(filt(signal.sawtooth(2 * np.pi * 100 * t), 'bp', [200, 2500]) + filt(white(d), 'bp', [3000, 6000]) * 0.3, 0.1) * adsr(d, 0.1, 0.1)
+
+def s_heartbeat(d, bpm0=60, bpm1=100):
+    out = np.zeros(N(d + 1)); t = 0.0
+    while t < d:
+        bpm = bpm0 + (bpm1 - bpm0) * (t / d) ** 1.5
+        for off, g in ((0, 1.0), (0.16, 0.7)):
+            bd = 0.18; tb = tt(bd); beat = np.sin(2 * np.pi * 48 * tb) * np.exp(-tb / 0.05) + np.sin(2 * np.pi * 95 * tb) * np.exp(-tb / 0.02) * 0.4
+            i = N(t + off); out[i:i + N(bd)] += beat * g
+        t += 60.0 / bpm
+    return norm(filt(out, 'lp', 300), 0.8) * np.interp(np.arange(len(out)) / SR, [0, 1.5, d], [0.2, 0.6, 1.0])
+
+def s_whoosh(d=0.4):
+    x = filt(white(d), 'bp', [300, 3000]) * np.sin(np.linspace(0, np.pi, N(d))) ** 2
+    return norm(x, 0.45)
+
+def s_watch_beep():
+    d = 0.09; return norm(np.sin(2 * np.pi * 4000 * tt(d)) * adsr(d, 0.002, 0.01), 0.35)
+
+def s_clock_jump():
+    d = 0.6; t = tt(d)
+    x = np.sin(2 * np.pi * 180 * t) * np.exp(-t / 0.06) + s_metal_hit(0.5)[:N(d)] * 0.5 + filt(white(d), 'bp', [500, 3000]) * np.exp(-t / 0.01)
+    return reverb(norm(x, 0.8), 1.8, 0.4)
+
+def s_breath(d):
+    out = np.zeros(N(d + 1)); t = 0.0; k = 0
+    while t < d:
+        per = max(0.55, 1.3 - 0.7 * t / d)
+        for off, dur, lo, hi, g in ((0, per * 0.45, 400, 2400, 1.0), (per * 0.5, per * 0.42, 300, 1800, 0.7)):
+            seg = filt(white(dur), 'bp', [lo, hi]) * np.sin(np.linspace(0, np.pi, N(dur))) ** 1.5 * g
+            i = N(t + off); out[i:i + len(seg)] += seg[:len(out) - i]
+        t += per; k += 1
+    return norm(out, 0.35) * np.interp(np.arange(len(out)) / SR, [0, d], [0.5, 1.0])
+
+def s_relay(g=1.0):
+    d = 0.9; t = tt(d)
+    thunk = np.sin(2 * np.pi * 90 * t) * np.exp(-t / 0.04) + filt(white(d), 'bp', [200, 1500]) * np.exp(-t / 0.015)
+    hum = filt(signal.sawtooth(2 * np.pi * 100 * t), 'bp', [100, 1200]) * np.interp(t, [0, 0.05, 0.9], [0, 0.25, 0.08])
+    x = norm(thunk + hum, 1.0)
+    x = filt(x, 'lp', 900 + 3000 * g)
+    return reverb(x, 2.2, 0.55 - 0.25 * g)
+
+def s_wind_gust(d):
+    x = filt(brown(d) + white(d) * 0.3, 'bp', [80, 1500]) * np.interp(tt(d), [0, d * 0.35, d], [0, 1, 0])
+    return norm(x, 0.8)
+
+def s_power_down():
+    d = 1.6; t = tt(d)
+    f = np.interp(t, [0, d], [120, 30]); x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.5)
+    clunk = np.sin(2 * np.pi * 70 * t) * np.exp(-t / 0.08) * 1.5
+    return reverb(norm(filt(x, 'lp', 1500) + clunk, 0.8), 2.5, 0.4)
+
+def s_echo(voice, src0, src1, delays):
+    seg = voice[N(src0):N(src1)]
+    out = np.zeros(N(src1 - src0 + max(delays) + 3))
+    for k, dl in enumerate(delays):
+        e = seg if k == 0 else signal.resample_poly(seg, 26, 25)    # the second echo comes back slightly lower
+        e = filt(filt(e, 'lp', 2600 - 900 * k), 'hp', 250)
+        e = reverb(e, 2.4, 0.65) * (0.55 if k == 0 else 0.42)
+        i = N(dl); out[i:i + len(e)] += e[:len(out) - i]
+    return out
+
+
 def main(pid):
     out_dir = os.path.join(HERE, 'build', pid)
     cue = json.load(open(os.path.join(out_dir, 'cues.json')))
@@ -250,13 +339,27 @@ def main(pid):
         elif k == 'step_in': sfx.add(s_step(0.6), t, 0.35); sfx.add(s_step(0.6), t + 0.4, 0.3)
         elif k == 'frame_step': sfx.add(s_click(1600, 0.25), t, 0.35)
         elif k in ('zoom_servo', 'ptz_servo'): sfx.add(s_servo(d), t, 0.4)
-        elif k == 'hit_low': sfx.add(s_boom(2.5, 85, 34), t - 0.05, 0.45)
+        elif k == 'hit_low': sfx.add(s_boom(2.5, 85, 34), t - 0.05, 0.45 * c.get('gain', 1))
         elif k == 'chair_roll': sfx.add(s_chair(), t, 0.7)
         elif k == 'concourse_bed': beds.add(s_hum(d, 50) * 0.6 + s_bed_wind(d, 200, 1200)[:N(d)] * 0.6, t, 0.6)
         elif k == 'mop_clatter': sfx.add(s_clatter(), t, 0.95)
         elif k == 'light_buzz': sfx.add(s_buzz(d), t, 0.55)
         elif k == 'sting': sfx.add(s_riser(1.8), t - 1.8, 0.35); sfx.add(s_sting(), t, 0.9)
         elif k == 'drone': beds.add(s_drone(d, end_swell=dur - 4), t, 0.6)
+        elif k == 'gate_roll': sfx.add(s_gate_roll(d), t, 0.6)
+        elif k == 'warn_beep': sfx.add(s_warn_beep(d), t, 0.28)
+        elif k == 'footsteps': sfx.add(s_footsteps(d, c.get('every', 0.5)), t, 0.55)
+        elif k == 'board_flip': sfx.add(s_board_flip(d), t, 0.55)
+        elif k == 'board_hum': beds.add(s_board_hum(d), t, 0.5)
+        elif k == 'heartbeat': sfx.add(s_heartbeat(d, c.get('bpm0', 60), c.get('bpm1', 100)), t, 0.48)
+        elif k == 'whoosh': sfx.add(s_whoosh(d), t, 0.6)
+        elif k == 'watch_beep': sfx.add(s_watch_beep(), t, 0.6)
+        elif k == 'clock_jump': sfx.add(s_clock_jump(), t, 0.75)
+        elif k == 'breath': sfx.add(s_breath(d), t, 0.45)
+        elif k == 'relay_thunk': sfx.add(s_relay(c.get('gain', 1)), t, 0.25 + 0.55 * c.get('gain', 1))
+        elif k == 'wind_gust': sfx.add(s_wind_gust(d), t, 0.6)
+        elif k == 'power_down': sfx.add(s_power_down(), t, 0.7)
+        elif k == 'echo': sfx.add(s_echo(voice, c['src0'], c['src1'], c['delays']), c['src0'], 1.0)
     # ducking: beds + sfx dip under the voice
     venv = np.abs(np.pad(voice, (0, max(0, len(sfx.L) - len(voice))))[:len(sfx.L)])
     venv = filt(venv, 'lp', 4)
