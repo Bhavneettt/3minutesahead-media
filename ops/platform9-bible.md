@@ -43,3 +43,17 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - **New sounds:** a distant train rumble growing, door-chime tones (original, not any real metro's chime), tunnel wind, and the platform clock tick.
 - **Reuse:** OSD overlays (CAM 09 PLATFORM 9), the pipeline, captions, sound mixing and the posting flow are all unchanged.
 - **Production rhythm:** build sets and Part 1 first, show you, then render Parts 2–5 as a batch, so a whole series is ready before Part 1 goes live.
+
+## Production status
+- 2026-12-05: Pipeline rebuilt in `pipeline/` (see its README). Part 1 rendered: `reels/p9-part01.mp4` (48s), `covers/p9-part01.jpg`. Waiting for the owner's OK on Part 1 before rendering Parts 2–5 and queueing the series. Draft caption, first comment and hashtags are in `pipeline/parts/p9_part1.json`. Nothing is queued in `ops/schedule.json` yet.
+
+## Continuity ledger after Part 1
+- Hook formula used: Number ("The last train leaves Platform 9 at 11:40. At 3:03…").
+- CAM 09 (the -x end, over the yellow line) showed the train arrive from the far tunnel: tunnel lights switched on one by one, it stopped at 03:03:03 with its front well short of the stairs. Destination board blank. The platform indicator board kept scrolling "SERVICE ENDED - LAST TRAIN DEPARTED 23:40".
+- CAM 08, covering the same platform from the other end, showed it empty at the same time.
+- He logged it in the red night log: "03:04 CAM 09 - UNSCHEDULED TRAIN ??". An earlier entry on the same page: "02:45 CLEANING - CONCOURSE (MEERA)".
+- Platform timetable: last train 23:40, "NO SERVICE 23:40 – 05:30".
+- He went down the stairs to the platform gate (a roller lattice at the bottom of the stairs, "NO ENTRY - PLATFORM CLOSED") and looked through without opening it, so Part 2's broken rule still holds. There was no train and the tunnel was dark. The platform clock read about 03:09.
+- Playback: the doors opened at 03:03:20. Meera, the night cleaner (hi-vis vest, "CLEANING" on the back, hair in a bun), walked out from behind a column to the yellow line, paused, and stepped in. She never looked at the camera; save that for Part 3.
+- Live CAM 02 (concourse) at 03:10: her yellow mop bucket and a wet-floor sign, but no Meera. The mop fell over by itself and the light above it flickered out.
+- End card: "WHERE DID MEERA GO? / FOLLOW FOR PART 2".

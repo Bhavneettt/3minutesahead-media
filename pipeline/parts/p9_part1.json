@@ -1,0 +1,95 @@
+{
+ "id": "p9_part1",
+ "series": "PLATFORM 9",
+ "part": 1,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "L1",
+   "say": "The last train leaves Platform 9 at eleven forty.",
+   "show": "The last train leaves Platform 9 at 11:40.",
+   "gap": 0.15
+  },
+  {
+   "id": "L2",
+   "say": "At three oh three, camera nine showed another one arrive.",
+   "show": "At 3:03, camera nine showed another one arrive.",
+   "gap": 0.35
+  },
+  {
+   "id": "L3",
+   "say": "Camera eight watches the same platform. It showed nothing.",
+   "show": "Camera eight watches the same platform. It showed nothing.",
+   "gap": 0.4
+  },
+  {
+   "id": "L4",
+   "say": "I wrote it in the log. Three oh four. Unscheduled train.",
+   "show": "I wrote it in the log. 3:04. Unscheduled train.",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "say": "Then I checked the timetable. There has never been a three oh three.",
+   "show": "Then I checked the timetable. There has never been a 3:03.",
+   "gap": 0.45
+  },
+  {
+   "id": "L6",
+   "say": "I went down to the platform gate and looked through.",
+   "show": "I went down to the platform gate and looked through.",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "say": "No train. No lights in the tunnel. Just the clock.",
+   "show": "No train. No lights in the tunnel. Just the clock.",
+   "gap": 0.5
+  },
+  {
+   "id": "L8",
+   "say": "Upstairs, I played it back.",
+   "show": "Upstairs, I played it back.",
+   "gap": 0.3
+  },
+  {
+   "id": "L9",
+   "say": "Three oh three and twenty seconds. The doors open.",
+   "show": "3:03 and 20 seconds. The doors open.",
+   "gap": 0.3
+  },
+  {
+   "id": "L10",
+   "say": "Someone walks to the yellow line, and steps in.",
+   "show": "Someone walks to the yellow line, and steps in.",
+   "gap": 0.35
+  },
+  {
+   "id": "L11",
+   "say": "I zoomed in. It was Meera, our night cleaner.",
+   "show": "I zoomed in. It was Meera, our night cleaner.",
+   "gap": 0.3
+  },
+  {
+   "id": "L12",
+   "say": "At three oh three, Meera was supposed to be upstairs.",
+   "show": "At 3:03, Meera was supposed to be upstairs.",
+   "gap": 0.35
+  },
+  {
+   "id": "L13",
+   "say": "I checked camera two. Her mop was there. She wasn't.",
+   "show": "I checked camera two. Her mop was there. She wasn't.",
+   "gap": 0.0
+  }
+ ],
+ "post": {
+  "title": "Platform 9 Part 1",
+  "caption": "The last train leaves Platform 9 at 11:40. At 3:03, camera nine showed another one arrive.\nSend this to someone who takes the last train.\n\nPlatform 9 is a new horror story told through a metro station's CCTV, one part every night at 9 PM IST. Part 2 tomorrow.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Where do you think Meera went? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-part01.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-part01.jpg"
+ }
+}
