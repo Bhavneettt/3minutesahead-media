@@ -45,6 +45,7 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - **Production rhythm:** build sets and Part 1 first, show you, then render Parts 2–5 as a batch, so a whole series is ready before Part 1 goes live.
 
 ## Production status
+- 2026-12-07: Part 1 posted (21:17 IST; Instagram processing stalled). Part 2 queued for 8 Dec. Part 3 rendered: `reels/p9-part03.mp4`, `covers/p9-part03.jpg`; post copy in `pipeline/parts/p9_part3.json`. Engine: `TXT.premise` draws the week-2 premise strip for the first 3 s (used from Part 3 on). Owner on 7 Dec: "We don't need any empty days. Post everyday" and "Keep the quality high".
 - 2026-12-06: Part 2 rendered: `reels/p9-part02.mp4`, `covers/p9-part02.jpg`; post copy in `pipeline/parts/p9_part2.json`. Shots per part now live in `pipeline/web/parts/<id>.js`. Still nothing queued.
 - 2026-12-05: Pipeline rebuilt in `pipeline/` (see its README). Part 1 rendered: `reels/p9-part01.mp4` (48s), `covers/p9-part01.jpg`. Waiting for the owner's OK on Part 1 before rendering Parts 2–5 and queueing the series. Draft caption, first comment and hashtags are in `pipeline/parts/p9_part1.json`. Nothing is queued in `ops/schedule.json` yet.
 
@@ -68,3 +69,14 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - At 03:03 on the platform clock, the tunnel lights came on one at a time from deep in the tunnel towards the mouth. He backed away along the yellow line, and the platform's own lights flickered and went out.
 - No CCTV angle showed the platform at the clock's 3:03. What the cameras recorded while he was down there is Part 3's reveal.
 - End card: "WOULD YOU HAVE RUN? / FOLLOW FOR PART 3".
+
+## Continuity ledger after Part 3
+- Hook formula used: Quiet escalation ("Camera nine filmed a train stopping right next to me. I was standing there. I never saw it."). Opens on CAM 09 (REC, 03:13:18) with the train already standing at the platform; premise strip for the first 3 s.
+- Same night. CAM 09 recorded the 3:03 standing at Platform 9 at 03:13 (the platform clock's 3:03) with him on the yellow line beside car 2's middle door (x 24.3), facing the far tunnel, not reacting. Platform tubes dim. That makes two arrivals tonight: 03:03 (Part 1, Meera boarded the front car) and 03:13 (this one).
+- In person: the lights stuttered back on; no train, dark tunnel. Meera's staff card lay on the yellow line a step ahead of him: "METRO RAIL - STAFF / MEERA S. / HOUSEKEEPING / NIGHT SHIFT / ID 0417".
+- Playback (control room, CAM 01 at 03:26): the doors opened right in front of him (rule 3: closest to the yellow line). He never turned.
+- Last night's recording (06 DEC, 03:03): the train was there too, platform lit and empty, "STOPPED 00:24" before it left. Tonight's: "STOPPED 00:25 +1s" (rule 2).
+- Zoom on the last carriage (frame-stepping a paused frame, ~30x): Meera standing in the middle doorway (changed from the outline's "sitting at a window": CAM 09 sees the side windows edge-on, so only someone in a doorway reads). Her head turns and tilts up to the lens in steps while the frame is paused; IR eye-shine when she looks in. Reticle tag: "ID: MEERA S. - 0417".
+- The yellow raincoat stands in the next doorway of the same carriage for exactly one frame (frame-step flash at about 31.1 s), unmentioned.
+- His staff card is still on his lanyard at the end of Part 3 (Part 4 opens with it missing).
+- End card: "WHO ELSE / IS ON BOARD? / FOLLOW FOR PART 4".

@@ -129,6 +129,16 @@ function header(t, alpha = 1) {
   og.lineWidth = 8; og.strokeStyle = 'rgba(0,0,0,0.85)'; og.strokeText(TXT.header, OW / 2, 265);
   og.fillStyle = RED; og.fillText(TXT.header, OW / 2, 265); og.restore();
 }
+function premise(t) { // stranger-proof premise strip, first 3 s only (week-2 report, change 2)
+  if (!TXT.premise || t >= 3.0) return;
+  const a = 1 - smooth(2.7, 3.0, t);
+  og.save(); og.globalAlpha = a; og.textAlign = 'center';
+  og.fillStyle = 'rgba(0,0,0,0.72)'; og.fillRect(70, 150, OW - 140, 120);
+  og.fillStyle = RED; og.fillRect(70, 150, 10, 120);
+  og.font = '800 44px Montserrat'; og.fillStyle = '#fff';
+  TXT.premise.forEach((l, i) => og.fillText(l, OW / 2, 200 + i * 52));
+  og.restore();
+}
 function corners() { // camera frame corners
   og.save(); og.strokeStyle = 'rgba(255,255,255,0.55)'; og.lineWidth = 4; const m = 60, L = 70, top = 310, bot = 1560;
   for (const [x, y, sx, sy] of [[m, top, 1, 1], [OW - m, top, -1, 1], [m, bot, 1, -1], [OW - m, bot, -1, -1]]) { og.beginPath(); og.moveTo(x, y + sy * L); og.lineTo(x, y); og.lineTo(x + sx * L, y); og.stroke(); }
@@ -238,6 +248,7 @@ function frame(t) {
   if (out.warn && !COVER) warn(t, out.warn);
   if (out.ret) reticle(OW / 2, OH / 2 - 60, out.ret.w, out.ret.h, t, out.ret.label);
   header(COVER ? 99 : t);
+  if (!COVER) premise(t);
   if (COVER) { coverText(); return; }
   if (t < TM.end0 && !out.noCaptions) captions(t);
   shareCard(t);

@@ -1,0 +1,29 @@
+{
+ "id": "p9_part3",
+ "series": "PLATFORM 9",
+ "part": 3,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {"id": "L1",  "say": "Camera nine filmed a train stopping right next to me.", "show": "Camera nine filmed a train stopping right next to me.", "gap": 0.3},
+  {"id": "L2",  "say": "I was standing there. I never saw it.", "show": "I was standing there. I never saw it.", "gap": 0.45},
+  {"id": "L3",  "say": "When the lights came back, the platform was empty.", "show": "When the lights came back, the platform was empty.", "gap": 0.3},
+  {"id": "L4",  "say": "Except for one thing, on the yellow line.", "show": "Except for one thing, on the yellow line.", "gap": 0.35},
+  {"id": "L5",  "say": "Meera's staff card.", "show": "Meera's staff card.", "gap": 0.5},
+  {"id": "L6",  "say": "Upstairs, I played camera nine back.", "show": "Upstairs, I played camera nine back.", "gap": 0.3},
+  {"id": "L7",  "say": "Three oh three. The doors open right in front of me.", "show": "3:03. The doors open right in front of me.", "gap": 0.35},
+  {"id": "L8",  "say": "Then I checked last night's recording. It was there too.", "show": "Then I checked last night's recording. It was there too.", "gap": 0.3},
+  {"id": "L9",  "say": "Last night it stayed twenty four seconds. Tonight, twenty five.", "show": "Last night it stayed 24 seconds. Tonight, 25.", "gap": 0.45},
+  {"id": "L10", "say": "I zoomed in on the last carriage.", "show": "I zoomed in on the last carriage.", "gap": 0.4},
+  {"id": "L11", "say": "Meera was standing in the doorway.", "show": "Meera was standing in the doorway.", "gap": 0.35},
+  {"id": "L12", "say": "Looking straight up at the camera.", "show": "Looking straight up at the camera.", "gap": 0.0}
+ ],
+ "post": {
+  "title": "Platform 9 Part 3",
+  "caption": "Camera nine filmed a train stopping right next to me. I was standing there. I never saw it.\nSend this to someone who'd have stood on the yellow line.\n\nPlatform 9, Part 3. A horror story told through a metro station's CCTV, one part every night at 9 PM IST. Start from Part 1 on the profile.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Did Meera get on by choice, or did something call her? A or B 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-part03.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-part03.jpg"
+ }
+}
