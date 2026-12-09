@@ -88,6 +88,22 @@ def s_train_arrive(d):
     i = N(6.65); x[i:i + len(hiss)] += hiss[:len(x) - i]
     return reverb(norm(x, 0.9), 1.4, 0.35)
 
+def s_train_depart(d):
+    """Pulls away towards the camera: rumble and clacks build to a pass at the end."""
+    t = tt(d)
+    amp = np.interp(t, [0, 0.4, d * 0.7, d * 0.92, d], [0.12, 0.25, 0.75, 1.0, 0.6])
+    x = (filt(brown(d), 'lp', 220) * 1.4 + filt(white(d), 'bp', [200, 1400]) * 0.3) * amp
+    speed = np.interp(t, [0, d], [0, 34])
+    pos = np.cumsum(speed) / SR
+    k = np.floor(pos / 9.0)
+    hits = np.where(np.diff(k, prepend=0) > 0)[0]
+    clack = filt(white(0.05), 'bp', [400, 2500]) * decay(0.05, 0.008)
+    for h in hits:
+        for off in (0, 0.11):
+            i = h + N(off)
+            if i + len(clack) < len(x): x[i:i + len(clack)] += clack * 0.7 * amp[h]
+    return reverb(norm(x, 0.9), 1.4, 0.3)
+
 def s_bed_wind(d, lo=180, hi=900):
     t = tt(d); x = filt(white(d), 'bp', [lo, hi]) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * t + 1) * np.sin(2 * np.pi * 0.07 * t))
     return norm(x, 0.35) * adsr(d, 0.3, 0.3)
@@ -359,6 +375,7 @@ def main(pid):
         elif k == 'relay_thunk': sfx.add(s_relay(c.get('gain', 1)), t, 0.25 + 0.55 * c.get('gain', 1))
         elif k == 'wind_gust': sfx.add(s_wind_gust(d), t, 0.6)
         elif k == 'power_down': sfx.add(s_power_down(), t, 0.7)
+        elif k == 'train_depart': sfx.add(s_train_depart(d), t, 0.5)
         elif k == 'echo': sfx.add(s_echo(voice, c['src0'], c['src1'], c['delays']), c['src0'], 1.0)
     # ducking: beds + sfx dip under the voice
     venv = np.abs(np.pad(voice, (0, max(0, len(sfx.L) - len(voice))))[:len(sfx.L)])

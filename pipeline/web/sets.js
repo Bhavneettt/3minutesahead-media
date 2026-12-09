@@ -68,7 +68,7 @@ export function makeControlRoom(feeds) {
     if (o.lean) { narr.chest.rotation.x += o.lean * 0.35; narr.root.position.z -= o.lean * 0.25; }
     wallGlow.intensity = 9 + vnoise(t * 6, 2) * 1.2;
   }
-  return { scene, update, monitors, tt };
+  return { scene, update, monitors, tt, narr, chair };
 }
 
 export function timetableTex() {

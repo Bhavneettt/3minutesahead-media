@@ -1,0 +1,31 @@
+{
+ "id": "p9_part4",
+ "series": "PLATFORM 9",
+ "part": 4,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {"id": "L1",  "say": "I came back up from Platform nine with Meera's staff card.", "show": "I came back up from Platform 9 with Meera's staff card.", "gap": 0.35},
+  {"id": "L2",  "say": "Mine was gone.", "show": "Mine was gone.", "gap": 0.45},
+  {"id": "L3",  "say": "The clip was still shut.", "show": "The clip was still shut.", "gap": 0.35},
+  {"id": "L4",  "say": "So I checked the cameras.", "show": "So I checked the cameras.", "gap": 0.3},
+  {"id": "L5",  "say": "Camera eleven, on the stairs. It's on my lanyard.", "show": "Camera eleven, on the stairs. It's on my lanyard.", "gap": 0.35},
+  {"id": "L6",  "say": "Camera nine. The doors open in front of me. Still there.", "show": "Camera nine. The doors open in front of me. Still there.", "gap": 0.35},
+  {"id": "L7",  "say": "The doors close. It's gone.", "show": "The doors close. It's gone.", "gap": 0.5},
+  {"id": "L8",  "say": "I opened the logbook to write it down.", "show": "I opened the logbook to write it down.", "gap": 0.3},
+  {"id": "L9",  "say": "There was already an entry. In my handwriting.", "show": "There was already an entry. In my handwriting.", "gap": 0.35},
+  {"id": "L10", "say": "Dated tomorrow.", "show": "Dated tomorrow.", "gap": 0.55},
+  {"id": "L11", "say": "I went back to camera nine one last time.", "show": "I went back to camera nine one last time.", "gap": 0.3},
+  {"id": "L12", "say": "The board on the front of that train has always been blank.", "show": "The board on the front of that train has always been blank.", "gap": 0.35},
+  {"id": "L13", "say": "As it pulled away, it lit up.", "show": "As it pulled away, it lit up.", "gap": 0.4},
+  {"id": "L14", "say": "With the name of my home station.", "show": "With the name of my home station.", "gap": 0.0}
+ ],
+ "post": {
+  "title": "Platform 9 Part 4",
+  "caption": "My staff card was on my lanyard when the train's doors opened in front of me. When they closed, it was gone.\nSend this to someone who takes the metro home.\n\nPlatform 9, Part 4. A horror story told through a metro station's CCTV, one part every night at 9 PM IST. Start from Part 1 on the profile.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Would you take the metro home tomorrow night, or walk? A or B 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-part04.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-part04.jpg"
+ }
+}

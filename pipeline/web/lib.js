@@ -90,7 +90,7 @@ export class Human {
     }
     if (lanyard) {
       const ml = new THREE.MeshLambertMaterial({ color: 0xcfcfcf, emissive: 0x555555 });
-      box(this.chest, 0.07, 0.1, 0.01, ml, 0.02, 0.22, 0.125);
+      this.card = box(this.chest, 0.07, 0.1, 0.01, ml, 0.02, 0.22, 0.125);
     }
     this.neck = new THREE.Group(); this.neck.position.y = 0.64; this.chest.add(this.neck);
     box(this.neck, 0.09, 0.08, 0.09, mSk, 0, 0.03, 0);

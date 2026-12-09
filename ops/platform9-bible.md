@@ -45,6 +45,7 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - **Production rhythm:** build sets and Part 1 first, show you, then render Parts 2–5 as a batch, so a whole series is ready before Part 1 goes live.
 
 ## Production status
+- 2026-12-09: Series complete. Parts 4 and 5 rendered (`reels/p9-part04.mp4` 41 s, `reels/p9-part05.mp4` 39 s; covers in `covers/`; post copy in `pipeline/parts/p9_part4.json` / `p9_part5.json`). Full cut `reels/p9-full-cut.mp4` (2:57, 78 MB, `pipeline/make_fullcut.py`): Parts 1-5 without the Part 1-4 share/end cards, minus three repeat shots (P1 timetable, P3 24 s/25 s comparison, P4 "So I checked the cameras"). Cover `covers/p9-full-cut.jpg` (`pipeline/parts/p9_full.json`, `web/parts/p9_full.js`). Queued: Part 4 on 10 Dec, Part 5 on 11 Dec, full cut on 12 Dec. Engine additions: projected tracking tags (`out.tags`, `ctx.scr`), `Human.card`, the control room exports `narr`/`chair`, new sound `train_depart`. Nothing is rendered for 13 Dec onwards (Sunday Case File, next series).
 - 2026-12-07: Part 1 posted (21:17 IST; Instagram processing stalled). Part 2 queued for 8 Dec. Part 3 rendered: `reels/p9-part03.mp4`, `covers/p9-part03.jpg`; post copy in `pipeline/parts/p9_part3.json`. Engine: `TXT.premise` draws the week-2 premise strip for the first 3 s (used from Part 3 on). Owner on 7 Dec: "We don't need any empty days. Post everyday" and "Keep the quality high".
 - 2026-12-06: Part 2 rendered: `reels/p9-part02.mp4`, `covers/p9-part02.jpg`; post copy in `pipeline/parts/p9_part2.json`. Shots per part now live in `pipeline/web/parts/<id>.js`. Still nothing queued.
 - 2026-12-05: Pipeline rebuilt in `pipeline/` (see its README). Part 1 rendered: `reels/p9-part01.mp4` (48s), `covers/p9-part01.jpg`. Waiting for the owner's OK on Part 1 before rendering Parts 2–5 and queueing the series. Draft caption, first comment and hashtags are in `pipeline/parts/p9_part1.json`. Nothing is queued in `ops/schedule.json` yet.
@@ -80,3 +81,20 @@ In Part 3, a figure in a muted yellow raincoat is sitting in the last carriage f
 - The yellow raincoat stands in the next doorway of the same carriage for exactly one frame (frame-step flash at about 31.1 s), unmentioned.
 - His staff card is still on his lanyard at the end of Part 3 (Part 4 opens with it missing).
 - End card: "WHO ELSE / IS ON BOARD? / FOLLOW FOR PART 4".
+
+## Continuity ledger after Part 4
+- Hook formula used: Found object ("I came back up from Platform 9 with Meera's staff card. Mine was gone."). Opens on CAM 01 live, 03:31, with the badge tracker's red tag "OPERATOR 0212 ID: --" and a "STAFF ID NOT DETECTED" bar; premise strip for the first 3 s.
+- His staff ID is 0212. The CCTV system tags staff badges on screen (green = detected).
+- Insert: his lanyard clip (blue "METRO RAIL" ribbon, black bulldog clip) is shut on nothing.
+- CAM 11 playback (03:12:40): the card is on him as he ducks under the gate. CAM 09 playback (03:13): still on him as the doors open; when they close, his tag reads NOT DETECTED and an "ID 0212" tag sits in car 2's middle doorway.
+- The red night log, page "PLATFORMS 7-10 · 07 DEC": his 03:04 entry, his unfinished "03:31 MY ID CARD - MISS...", and lower down, in the same hand and red pen: "- 08 DEC - / 03:03 PF 9 - I GOT ON."
+- CAM 09 playback of the departure: the train pulls away towards CAM 09 and its destination board lights up for the first time, amber dot matrix: SHANTI NAGAR (his home station). The train passes under the camera: NO SIGNAL.
+- End card: "IT KNOWS / HIS STOP / FOLLOW FOR PART 5".
+
+## Continuity ledger after Part 5 (finale)
+- Hook formula used: Countdown ("I had twenty minutes to switch off every camera in this station."). Next night, 08 DEC, CAM 01 live at 02:43 with a "03:03 IN 20:00" bar; his tag reads "ID 0212 219 h MOST RECORDED".
+- The face log (MOST RECORDED, LAST 30 DAYS): last week #1 MEERA S. 0417 (212 h), #2 OPERATOR 0212. Tonight they swap: he is #1 (219 h); Meera reads "NO RECORD SINCE 07 DEC 03:03". Also listed: R. KHANNA (security), A. DAS (ticketing), P. IYER (maintenance).
+- Reveal (the bible's secret): the train takes whoever the cameras know best. Callback: CAM 09 playback of Meera stepping in, tagged "#1 MOST RECORDED".
+- 02:55: he switches off eleven of twelve cameras (CAM 02, 11, 08 by name, then the rest; CAM 01, which films him, goes last: NO SIGNAL). CAM 09: "CANNOT DISABLE".
+- 03:03 (08 DEC), CAM 09 live: the train pulls in. Someone is standing on the yellow line at x 24.3 facing the train: him (tag "ID 0212 OPERATOR ✓"). The doors open in front of him. Enhanced zoom: he turns his head up into the lens in steps, IR eye-shine, and the tag changes to "ID 0212 LOC: CONTROL RM". Whether he got on is left open.
+- End card (season sting): "WHO'S ON THE / YELLOW LINE? / FOLLOW FOR WHAT'S NEXT".

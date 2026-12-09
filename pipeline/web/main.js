@@ -150,6 +150,18 @@ function reticle(cx, cy, w, h, t, label) {
   if (label) { og.font = '34px "Share Tech Mono"'; og.fillStyle = YEL; og.fillText(label, cx - w / 2, cy - h / 2 - 14); }
   og.restore();
 }
+function tag(g) { // a tracking box at a projected screen position (x, y = centre, px in the 1080x1920 frame)
+  const col = g.color || YEL;
+  og.save(); og.globalAlpha = g.alpha ?? 1; og.strokeStyle = col; og.lineWidth = 4; const L = Math.min(30, g.w / 3);
+  for (const [x, y, sx, sy] of [[g.x - g.w / 2, g.y - g.h / 2, 1, 1], [g.x + g.w / 2, g.y - g.h / 2, -1, 1], [g.x - g.w / 2, g.y + g.h / 2, 1, -1], [g.x + g.w / 2, g.y + g.h / 2, -1, -1]]) { og.beginPath(); og.moveTo(x, y + sy * L); og.lineTo(x, y); og.lineTo(x + sx * L, y); og.stroke(); }
+  if (g.label) {
+    og.font = '32px "Share Tech Mono"'; const tw = og.measureText(g.label).width;
+    const lx = Math.max(20, Math.min(OW - 20 - tw - 16, g.x - g.w / 2)), ly = g.y - g.h / 2 - 16;
+    og.fillStyle = 'rgba(0,0,0,0.6)'; og.fillRect(lx - 6, ly - 30, tw + 16, 40);
+    og.fillStyle = col; og.fillText(g.label, lx + 2, ly);
+  }
+  og.restore();
+}
 function captions(t) {
   const c = CHUNKS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
   const pop = 1 + 0.16 * (1 - easeOut(clamp((t - c.t0) / 0.13)));
@@ -247,6 +259,7 @@ function frame(t) {
   }
   if (out.warn && !COVER) warn(t, out.warn);
   if (out.ret) reticle(OW / 2, OH / 2 - 60, out.ret.w, out.ret.h, t, out.ret.label);
+  if (out.tags) for (const g of out.tags) tag(g);
   header(COVER ? 99 : t);
   if (!COVER) premise(t);
   if (COVER) { coverText(); return; }
@@ -269,7 +282,8 @@ window.setup = async (timingUrl, partId) => {
   await Promise.all(['800 46px Montserrat', '900 80px Montserrat', '38px "Share Tech Mono"', '50px Caveat'].map(f => document.fonts.load(f)));
   PART = await import(`./parts/${partId}.js`);
   TXT = PART.TXT; INSERTS = PART.INSERTS;
-  const ctx = { P, C, CR, LB, TT, WT, cam, aim, CAM, feedNames, feedRender, renderer, fmt, word, GATE_X, add, LINE };
+  const scr = (v) => { cam.updateMatrixWorld(); const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * OW, y: (1 - p.y) / 2 * OH, z: p.z }; };
+  const ctx = { P, C, CR, LB, TT, WT, cam, aim, CAM, feedNames, feedRender, renderer, fmt, word, GATE_X, add, LINE, scr };
   ({ SHOTS, TM, DUR } = PART.build(ctx));
   buildChunks();
   return { dur: DUR, cues, shots: SHOTS };

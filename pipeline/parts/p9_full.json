@@ -1,0 +1,14 @@
+{
+ "id": "p9_full",
+ "series": "PLATFORM 9",
+ "part": "full",
+ "note": "Full cut of Parts 1-5, built by pipeline/make_fullcut.py from the five reels (177 s). Cover: node render.js p9_full --cover 26.6 (web/parts/p9_full.js).",
+ "post": {
+  "title": "Platform 9 full cut",
+  "caption": "The whole of Platform 9 in one sitting: the 3:03 that isn't on the timetable, Meera on camera nine, and the board that knew his stop.\nSend this to someone who takes the last train.\n\nA horror story told through a metro station's CCTV. Follow so you don't miss what's next.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Who's on the yellow line now: him, or something wearing his face? A or B 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-full-cut.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-full-cut.jpg"
+ }
+}

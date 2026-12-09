@@ -1,0 +1,95 @@
+{
+ "id": "p9_part5",
+ "series": "PLATFORM 9",
+ "part": 5,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "L1",
+   "say": "I had twenty minutes to switch off every camera in this station.",
+   "show": "I had twenty minutes to switch off every camera in this station.",
+   "gap": 0.35
+  },
+  {
+   "id": "L2",
+   "say": "Here's why.",
+   "show": "Here's why.",
+   "gap": 0.4
+  },
+  {
+   "id": "L3",
+   "say": "The system logs every face it records.",
+   "show": "The system logs every face it records.",
+   "gap": 0.3
+  },
+  {
+   "id": "L4",
+   "say": "Last week, the most recorded person in the building was Meera.",
+   "show": "Last week, the most recorded person in the building was Meera.",
+   "gap": 0.35
+  },
+  {
+   "id": "L5",
+   "say": "Tonight, it's me.",
+   "show": "Tonight, it's me.",
+   "gap": 0.45
+  },
+  {
+   "id": "L6",
+   "say": "That's who the train takes. Whoever the cameras know best.",
+   "show": "That's who the train takes. Whoever the cameras know best.",
+   "gap": 0.4
+  },
+  {
+   "id": "L7",
+   "say": "So I switched them off. Concourse. Stairs. Camera eight.",
+   "show": "So I switched them off. Concourse. Stairs. Camera eight.",
+   "gap": 0.3
+  },
+  {
+   "id": "L8",
+   "say": "Eleven went dark.",
+   "show": "Eleven went dark.",
+   "gap": 0.4
+  },
+  {
+   "id": "L9",
+   "say": "Camera nine wouldn't turn off.",
+   "show": "Camera nine wouldn't turn off.",
+   "gap": 0.4
+  },
+  {
+   "id": "L10",
+   "say": "At three oh three, it showed the train pulling in.",
+   "show": "At 3:03, it showed the train pulling in.",
+   "gap": 0.3
+  },
+  {
+   "id": "L11",
+   "say": "And someone standing on the yellow line.",
+   "show": "And someone standing on the yellow line.",
+   "gap": 0.4
+  },
+  {
+   "id": "L12",
+   "say": "It was me.",
+   "show": "It was me.",
+   "gap": 0.5
+  },
+  {
+   "id": "L13",
+   "say": "But I'm in the control room.",
+   "show": "But I'm in the control room.",
+   "gap": 0.0
+  }
+ ],
+ "post": {
+  "title": "Platform 9 Part 5",
+  "caption": "I switched off every camera in the station. Camera nine wouldn't turn off.\nSend this to someone who's on camera all day.\n\nPlatform 9, Part 5, the finale. A horror story told through a metro station's CCTV. Start from Part 1 on the profile, or catch the full story tomorrow at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Did he get on, or is the one on camera nine someone else? A or B 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p9-part05.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p9-part05.jpg"
+ }
+}
