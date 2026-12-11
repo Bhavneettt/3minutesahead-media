@@ -1,4 +1,5 @@
-// Render a part: node render.js <partId> [--stills 0.5,3,9] [--from s --to s] [--fps 30]
+// Render a part: node render.js <partId> [--stills 0.5,3,9] [--from s --to s] [--quality hq|legacy] [--fps 60]
+// --quality hq (default): 60 fps, full-res render, light grain. --quality legacy: the old 30 fps / 720p-upscaled look.
 // Serves the pipeline folder over http, drives web/index.html in headless Chromium,
 // pipes JPEG frames into ffmpeg -> build/<id>/video.mp4 (silent), and writes cues.json.
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -7,7 +8,9 @@ const ROOT = __dirname;
 const args = process.argv.slice(2);
 const id = args[0];
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const fps = +opt('--fps', 30);
+const quality = opt('--quality', 'hq') === 'legacy' ? 'legacy' : 'hq';
+const fps = +opt('--fps', quality === 'hq' ? 60 : 30);
+const jpegQ = quality === 'hq' ? 0.97 : 0.92;
 const OUT = path.join(ROOT, 'build', id);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
@@ -25,11 +28,11 @@ const srv = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/web/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/web/index.html?q=${quality}`);
   await page.waitForFunction(() => window.__ready && window.setup, null, { timeout: 60000 });
   const info = await page.evaluate(([u, pid]) => window.setup(u, pid), [`/build/${id}/timing.json`, id]);
   fs.writeFileSync(path.join(OUT, 'cues.json'), JSON.stringify({ dur: info.dur, cues: info.cues, shots: info.shots }, null, 1));
-  console.log('duration', info.dur.toFixed(2), 'shots', info.shots.length);
+  console.log('duration', info.dur.toFixed(2), 'shots', info.shots.length, 'quality', quality, fps + 'fps');
 
   const covers = opt('--cover', null);
   if (covers) {
@@ -54,10 +57,10 @@ const srv = http.createServer((req, res) => {
   const n0 = Math.round(from * fps), n1 = Math.round(to * fps);
   const outFile = path.join(OUT, opt('--out', 'video.mp4'));
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(fps), outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', quality === 'hq' ? '12' : '16', '-pix_fmt', 'yuv420p', '-r', String(fps), outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
   const tStart = Date.now();
   for (let i = n0; i < n1; i++) {
-    const url = await page.evaluate((t) => window.renderAt(t, 0.92), i / fps);
+    const url = await page.evaluate(([t, q]) => window.renderAt(t, q), [i / fps, jpegQ]);
     const buf = Buffer.from(url.split(',')[1], 'base64');
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if ((i - n0) % 60 === 0) { const el = (Date.now() - tStart) / 1000; console.log(`frame ${i}/${n1}  ${(el / Math.max(1, i - n0)).toFixed(2)}s/f  eta ${((n1 - i) * el / Math.max(1, i - n0) / 60).toFixed(1)}min`); }

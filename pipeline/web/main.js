@@ -3,7 +3,13 @@ import { clamp, lerp, smooth, easeInOut, easeOut, hash, vnoise, shake, follow } 
 import { makePlatform, GATE_X } from './platform.js';
 import { makeControlRoom, makeLogbook, makeTimetable, makeConcourse, makeWatch } from './sets.js';
 
-const GW = 720, GH = 1280, OW = 1080, OH = 1920, FPS = 30;
+// Quality profile, from the page URL (?q=hq|legacy). 'hq' is the default from 11 Dec 2026 (owner: "keep the quality high";
+// reels looked choppy on Instagram): full 1080x1920 3D render (no 720p upscale) and lighter, 30 Hz grain so Instagram's
+// re-encode spends its bitrate on motion, not noise. 'legacy' reproduces the Camera Three / Platform 9 renders exactly.
+const QUALITY = new URLSearchParams(location.search).get('q') === 'legacy' ? 'legacy' : 'hq';
+const HQ = QUALITY === 'hq';
+const GW = HQ ? 1080 : 720, GH = HQ ? 1920 : 1280, OW = 1080, OH = 1920, FPS = 30;
+const GRAIN_K = HQ ? 0.45 : 1.0, GRAIN_HZ = HQ ? 30.0 : 0.0; // 0 = new grain on every rendered frame
 const glc = document.getElementById('gl');
 const ov = document.getElementById('ov'); const og = ov.getContext('2d');
 const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true });
@@ -15,13 +21,13 @@ const rtMain = new THREE.WebGLRenderTarget(GW, GH, { type: THREE.HalfFloatType, 
 const post = new THREE.ShaderMaterial({
   uniforms: {
     tDiffuse: { value: rtMain.texture }, time: { value: 0 }, res: { value: new THREE.Vector2(GW, GH) },
-    mode: { value: 0 }, noise: { value: 0.09 }, glitch: { value: 0 }, pixel: { value: 0 }, rewind: { value: 0 },
+    mode: { value: 0 }, noise: { value: 0.09 }, grainK: { value: GRAIN_K }, grainHz: { value: GRAIN_HZ }, glitch: { value: 0 }, pixel: { value: 0 }, rewind: { value: 0 },
     flash: { value: 0 }, chroma: { value: 0.0012 }, exposure: { value: 1.25 }, keepY: { value: 0.55 }, vig: { value: 1 }, fade: { value: 1 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
   fragmentShader: `
   precision highp float; varying vec2 vUv;
-  uniform sampler2D tDiffuse; uniform float time, mode, noise, glitch, pixel, rewind, flash, chroma, exposure, keepY, vig, fade; uniform vec2 res;
+  uniform sampler2D tDiffuse; uniform float time, grainK, grainHz, mode, noise, glitch, pixel, rewind, flash, chroma, exposure, keepY, vig, fade; uniform vec2 res;
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
   vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }
   vec3 rgb2hsv(vec3 c){ vec4 K=vec4(0.,-1./3.,2./3.,-1.); vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g)); vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r)); float d=q.x-min(q.w,q.y); float e=1.0e-10; return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)), d/(q.x+e), q.x); }
@@ -50,8 +56,9 @@ const post = new THREE.ShaderMaterial({
     vec3 g = l*tint; g = mix(g, col*vec3(1.0,0.97,0.9), mode*0.35);
     col = mix(g, col, ym);
     col = (col-0.5)*1.12+0.5;
-    float n = h(uv*res + vec2(fract(time*13.1)*91.0, fract(time*7.7)*57.0))-0.5;
-    col += n*noise*(1.0+rewind*1.5);
+    float gt = grainHz > 0.0 ? floor(time*grainHz)/grainHz : time;
+    float n = h(uv*res + vec2(fract(gt*13.1)*91.0, fract(gt*7.7)*57.0))-0.5;
+    col += n*noise*grainK*(1.0+rewind*1.5);
     col *= 1.0 - cctv*0.07*(0.5+0.5*sin(vUv.y*res.y*1.6));
     float roll = smoothstep(0.0,0.08,fract(vUv.y*0.5 - time*0.13))*(1.0-smoothstep(0.08,0.16,fract(vUv.y*0.5 - time*0.13)));
     col += roll*0.025*cctv;
@@ -288,4 +295,5 @@ window.setup = async (timingUrl, partId) => {
   buildChunks();
   return { dur: DUR, cues, shots: SHOTS };
 };
+window.QUALITY = QUALITY;
 window.renderAt = (t, q = 0.9) => { frame(t); return ov.toDataURL('image/jpeg', q); };

@@ -17,7 +17,7 @@ curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 2. `python3 tts.py parts/<id>.json` -> `build/<id>/voice.wav` + `timing.json` (line and word timings).
 3. Shots live in `web/main.js` (`buildTimeline` + `frame`), keyed to the line timings. Sets: `web/platform.js` (platform, train, stairs, gate, clock, board, Meera, narrator), `web/sets.js` (control room, logbook, timetable, concourse). Characters and helpers: `web/lib.js`.
 4. Check stills: `node render.js <id> --stills 0.5,6,12` -> `build/<id>/stills/`.
-5. Render: `node render.js <id>` -> `build/<id>/video.mp4` (silent) + `cues.json` (sound cues). About 0.3 s per frame.
+5. Render: `node render.js <id>` -> `build/<id>/video.mp4` (silent) + `cues.json` (sound cues). Default is `--quality hq` (60 fps, full-res, light grain; ~0.6-0.85 s per frame on 2 cores, so ~25 min for a 40 s part). `--quality legacy` = the old 30 fps look (~0.3 s per frame). See *Quality spec* in `ops/playbook.md`.
 6. Sound: `python3 sfx.py <id>` -> `build/<id>/mix.wav`. All sounds are synthesised in code (no samples, no real metro chimes); beds duck under the voice.
 7. Final: see `make_reel.sh <id> <reel name>`: muxes, normalises to -14 LUFS, caps the bitrate so the file stays far under GitHub's 100 MB limit, and copies the reel + cover into `reels/` and `covers/`.
 8. Cover: `node render.js <id> --cover 6.4` -> `build/<id>/cover_6.40.jpg`.

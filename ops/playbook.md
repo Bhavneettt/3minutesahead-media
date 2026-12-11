@@ -37,6 +37,15 @@
 - Daily: a 20-minute engagement round in the app, by hand, before 9 PM (5 bigger horror accounts, 3 same-size peers). I draft comments; the user posts them.
 - Daily story: a "tonight 9 PM" teaser frame. Stickers and polls can't be added through the API, so those are added by hand in the app if wanted.
 
+## Quality spec (owner, 7 Dec: "Keep the quality high"; 11 Dec: reels look choppy on Instagram)
+Every reel from Pump 7 onward:
+- Render with `node render.js <id> --quality hq`: 60 fps, full 1080x1920 3D render (no 720p upscale), JPEG 0.97 frames, CRF 12 intermediate.
+- Grain at 45% of the old strength, refreshed at 30 Hz, not every frame. On Platform 9 Part 4, about 57% of frame-to-frame change was grain, and that starves Instagram's re-encode.
+- Final encode (`make_reel.sh`): H.264 High 4.2, CRF 17, max 14 Mbps, source frame rate kept, keyframe every 2 s.
+- Motion: eased pans and zooms. Frame-step, rewind and glitch effects for one story beat per part only, and at most a 2-frame flash on cuts.
+- Full cuts: don't drop to ~3.4 Mbps again. Host them as a release asset, or encode separately (see `ops/pump7-bible.md`, Schedule).
+- `--quality legacy` reproduces the Camera Three / Platform 9 look exactly, for re-renders only.
+
 ## Hashtags
 Hashtags go in the first comment, never the caption, until a caption with `#` has been verified to display correctly through the Composio tool.
 - 2026-11-28 (Part 1): first comment with a plain `#` (no %23 encoding) posted via INSTAGRAM_POST_IG_MEDIA_COMMENTS and read back intact, all 5 tags. Use plain `#` in comments. (The tool's description claims a 4-hashtag limit for comments, but 5 went through.)
