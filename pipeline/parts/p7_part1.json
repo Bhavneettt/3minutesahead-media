@@ -1,0 +1,65 @@
+{
+ "id": "p7_part1",
+ "series": "PUMP 7",
+ "part": 1,
+ "voice": "am_eric",
+ "speed": 0.94,
+ "lines": [
+  {
+   "id": "L1",
+   "say": "The car in lane four isn't there.",
+   "show": "The car in lane 4 isn't there.",
+   "gap": 0.35
+  },
+  {
+   "id": "L2",
+   "say": "Every night at three thirty-three, it pulls in. Nobody gets out.",
+   "show": "Every night at 3:33, it pulls in. Nobody gets out.",
+   "gap": 0.35
+  },
+  {
+   "id": "L3",
+   "say": "So I walked out to check.",
+   "show": "So I walked out to check.",
+   "gap": 0.3
+  },
+  {
+   "id": "L4",
+   "say": "Lane four was empty. But the meter was running.",
+   "show": "Lane 4 was empty. But the meter was running.",
+   "gap": 0.7
+  },
+  {
+   "id": "L4b",
+   "say": "It stopped at three point three three.",
+   "show": "It stopped at 3.33.",
+   "gap": 0.45
+  },
+  {
+   "id": "L5",
+   "say": "Then I played back the camera.",
+   "show": "Then I played back the camera.",
+   "gap": 0.3
+  },
+  {
+   "id": "L6",
+   "say": "The car was right behind me.",
+   "show": "The car was right behind me.",
+   "gap": 0.35
+  },
+  {
+   "id": "L7",
+   "say": "And the driver's door was open.",
+   "show": "And the driver's door was open.",
+   "gap": 0.0
+  }
+ ],
+ "post_pending_approval": {
+  "title": "Pump 7 Part 1",
+  "caption": "The car in lane 4 isn't there.\nSend this to someone who drives at night.\n\nPump 7, Part 1. A new horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "The door's open. A: get in, or B: stay in the booth? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part01.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part01.jpg"
+ }
+}

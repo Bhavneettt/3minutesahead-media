@@ -130,11 +130,12 @@ function recDot(t, label = 'REC') {
   og.font = '38px "Share Tech Mono"'; og.textAlign = 'right'; og.fillText(label, 994, 380); og.restore();
 }
 function header(t, alpha = 1) {
-  if (t < 3.0) return;
+  if (t < 3.0 || !(COVER ? TXT.coverHeader || TXT.header : TXT.header)) return;
+  const label = COVER ? TXT.coverHeader || TXT.header : TXT.header;
   const a = smooth(3.0, 3.35, t) * alpha;
   og.save(); og.globalAlpha = a; og.font = '800 46px Montserrat'; og.textAlign = 'center'; og.letterSpacing = '3px';
-  og.lineWidth = 8; og.strokeStyle = 'rgba(0,0,0,0.85)'; og.strokeText(TXT.header, OW / 2, 265);
-  og.fillStyle = RED; og.fillText(TXT.header, OW / 2, 265); og.restore();
+  og.lineWidth = 8; og.strokeStyle = 'rgba(0,0,0,0.85)'; og.strokeText(label, OW / 2, 265);
+  og.fillStyle = RED; og.fillText(label, OW / 2, 265); og.restore();
 }
 function premise(t) { // stranger-proof premise strip, first 3 s only (week-2 report, change 2)
   if (!TXT.premise || t >= 3.0) return;
@@ -192,7 +193,7 @@ function captions(t) {
   og.restore();
 }
 function shareCard(t) {
-  if (t < TM.share0 || t > TM.share1) return;
+  if (!TXT.share || TM.share0 == null || t < TM.share0 || t > TM.share1) return;
   const a = smooth(TM.share0, TM.share0 + 0.15, t) * (1 - smooth(TM.share1 - 0.15, TM.share1, t));
   const sl = (1 - easeOut(clamp((t - TM.share0) / 0.25))) * 60;
   og.save(); og.globalAlpha = a; og.translate(0, sl);
@@ -204,8 +205,29 @@ function shareCard(t) {
   og.fillStyle = '#fff'; og.font = '800 46px Montserrat'; og.fillText(TXT.share[0], x + 175, y + 82); og.fillText(TXT.share[1], x + 175, y + 140);
   og.restore();
 }
+function abCard(t) { // Pump 7 onwards (report, change 3): an on-screen A/B choice plus the send line, instead of the "follow for Part N" end card
+  if (!TXT.ab || TM.ab0 == null || t < TM.ab0) return;
+  const u = t - TM.ab0, W0 = 860, x = (OW - W0) / 2;
+  og.save();
+  const gr = og.createLinearGradient(0, 900, 0, OH); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.4, 'rgba(0,0,0,0.6)'); gr.addColorStop(1, 'rgba(0,0,0,0.75)');
+  og.globalAlpha = smooth(0, 0.3, u); og.fillStyle = gr; og.fillRect(0, 900, OW, OH - 900);
+  og.textAlign = 'left'; og.textBaseline = 'middle';
+  [['A', TXT.ab.a], ['B', TXT.ab.b]].forEach(([k, txt], i) => {
+    const v = clamp((u - 0.1 - i * 0.3) / 0.3), e = easeOut(v), y = 1070 + i * 150;
+    og.save(); og.globalAlpha = v; og.translate((1 - e) * (i ? 90 : -90), 0);
+    og.fillStyle = 'rgba(0,0,0,0.82)'; og.beginPath(); og.roundRect(x, y, W0, 126, 26); og.fill(); og.strokeStyle = YEL; og.lineWidth = 4; og.stroke();
+    og.fillStyle = YEL; og.beginPath(); og.roundRect(x, y, 126, 126, 26); og.fill();
+    og.font = '900 84px Montserrat'; og.fillStyle = '#000'; og.textAlign = 'center'; og.fillText(k, x + 63, y + 67);
+    og.textAlign = 'left'; og.fillStyle = '#fff'; og.font = '900 54px Montserrat'; og.fillText(txt, x + 160, y + 66); og.restore();
+  });
+  og.textAlign = 'center'; og.lineJoin = 'round'; og.strokeStyle = 'rgba(0,0,0,0.95)'; og.lineWidth = 12;
+  const line = (txt, y, font, col, t0) => { og.globalAlpha = smooth(t0, t0 + 0.25, u); og.font = font; og.strokeText(txt, OW / 2, y); og.fillStyle = col; og.fillText(txt, OW / 2, y); };
+  line('COMMENT A OR B', 1412, '900 62px Montserrat', YEL, 0.75);
+  TXT.ab.send.forEach((l, i) => line(l, 1496 + i * 52, '800 42px Montserrat', '#ffffff', 1.4));
+  og.restore();
+}
 function endCard(t) {
-  if (t < TM.end0) return;
+  if (!TXT.end || t < TM.end0) return;
   const u = t - TM.end0;
   og.save(); og.fillStyle = `rgba(0,0,0,${0.55 * smooth(0, 0.3, u)})`; og.fillRect(0, 0, OW, OH);
   const lines = TXT.end;
@@ -270,8 +292,9 @@ function frame(t) {
   header(COVER ? 99 : t);
   if (!COVER) premise(t);
   if (COVER) { coverText(); return; }
-  if (t < TM.end0 && !out.noCaptions) captions(t);
+  if (t < (TM.end0 ?? TM.ab0) && !out.noCaptions) captions(t);
   shareCard(t);
+  abCard(t);
   endCard(t);
 }
 let COVER = false;

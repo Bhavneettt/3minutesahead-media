@@ -12,11 +12,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 24000
 
 SPOKEN = {"3:03": "three oh three", "3:04": "three oh four", "11:40": "eleven forty", "3:02": "three oh two", "3:12": "three twelve", "3:13": "three thirteen",
-          "20": "twenty", "9": "nine"}
+          "20": "twenty", "9": "nine", "3:33,": "three thirty three", "3:33": "three thirty three", "3.33": "three point three three", "4": "four"}
 
 
 def weight(word):
-    w = re.sub(r"[^\w:']", "", word)
+    w = re.sub(r"[^\w:'.]", "", word).strip(".")
     w = SPOKEN.get(w, w)
     # syllable-ish weight: vowel groups + a little for length
     v = len(re.findall(r"[aeiouy]+", w.lower()))

@@ -325,6 +325,52 @@ def s_echo(voice, src0, src1, delays):
     return out
 
 
+# ---- Pump 7 additions
+def s_crickets(d):
+    t = tt(d); out = np.zeros(N(d))
+    for f, rate, ph, g in ((4350, 2.1, 0.0, 1.0), (4720, 1.7, 0.4, 0.7), (3980, 2.6, 0.75, 0.5)):
+        trill = 0.5 + 0.5 * np.sin(2 * np.pi * 38 * t + ph * 9)
+        chirp = np.clip(np.sin(2 * np.pi * rate * (t + ph)) * 3 - 0.6, 0, 1)
+        out += np.sin(2 * np.pi * f * t) * trill * chirp * g * (0.7 + 0.3 * np.sin(2 * np.pi * 0.17 * t + ph * 6))
+    return norm(out, 0.12) * adsr(d, 0.4, 0.15)
+
+def s_engine(d, f0, f1):
+    """A small petrol engine: firing pulses, exhaust body and a little valve tick."""
+    t = tt(d); f = np.interp(t, [0, d], [f0, f1]) * (1 + 0.012 * np.sin(2 * np.pi * 1.7 * t) + 0.006 * np.sin(2 * np.pi * 5.3 * t))
+    ph = np.cumsum(f) / SR
+    x = signal.sawtooth(2 * np.pi * ph) * 0.5 + np.sin(2 * np.pi * ph * 0.5) * 0.7 + np.sin(2 * np.pi * ph * 2) * 0.25
+    x = filt(x, 'lp', 420) + filt(white(d), 'bp', [120, 900]) * (0.12 + 0.1 * (np.sin(2 * np.pi * ph) > 0.6))
+    tick = filt(white(d), 'bp', [2500, 6000]) * (np.sin(2 * np.pi * ph * 0.5) > 0.96) * 0.35
+    return x + tick
+
+def s_car_roll(d):
+    t = tt(d); x = s_engine(d, 46, 27) * np.interp(t, [0, d * 0.6, d], [0.9, 1.0, 0.6])
+    tyre = filt(white(d), 'bp', [250, 1800]) * np.interp(t, [0, d * 0.75, d * 0.95, d], [0.5, 0.35, 0.0, 0.0])
+    f = 1900 + 90 * np.sin(2 * np.pi * 7 * t); br = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.interp(t, [0, d * 0.62, d * 0.8, d * 0.88, d], [0, 0, 0.05, 0, 0])
+    return norm(x + tyre + br, 0.7) * adsr(d, 0.03, 0.08)
+
+def s_meter_tick(d, k0):
+    """The litre counter: a soft tick per digit and the pump motor, quiet until k0 (when he looks at it)."""
+    t = tt(d); x = np.zeros(N(d + 0.2)); g = np.interp(t, [0, max(0.01, k0 - 0.3), k0 + 0.1, d], [0.25, 0.35, 1.0, 1.0]); k = 0.0
+    while k < d - 0.05:
+        c = s_click(1250 + 120 * (int(k * 11) % 2), 0.5); i = N(k); x[i:i + len(c)] += c * g[min(i, len(g) - 1)]; k += 0.092
+    motor = filt(signal.sawtooth(2 * np.pi * 98 * t), 'bp', [90, 700]) * 0.22 * g * adsr(d, 0.1, 0.05)
+    x[:N(d)] += motor; return norm(x, 0.5)
+
+def s_meter_beep():
+    out = np.zeros(N(1.0))
+    for k in range(2):
+        b = np.sin(2 * np.pi * 1870 * tt(0.13)) * adsr(0.13, 0.004, 0.02); i = N(k * 0.2); out[i:i + len(b)] += b
+    clunk = s_step(1.6); out[:len(clunk)] += clunk * 1.4
+    return reverb(norm(out, 0.5), 0.9, 0.25)
+
+def s_truck_pass(d):
+    t = tt(d); u = t / d; amp = np.exp(-((u - 0.5) / 0.17) ** 2); dop = np.interp(u, [0, 0.42, 0.58, 1], [1.08, 1.06, 0.93, 0.92])
+    ph = np.cumsum(34 * dop) / SR
+    x = filt(signal.sawtooth(2 * np.pi * ph) + 0.6 * signal.sawtooth(2 * np.pi * ph * 2.01), 'lp', 380) + filt(white(d), 'bp', [180, 2200]) * 0.45
+    return norm(x * amp, 0.6), u
+
+
 def main(pid):
     out_dir = os.path.join(HERE, 'build', pid)
     cue = json.load(open(os.path.join(out_dir, 'cues.json')))
@@ -376,6 +422,15 @@ def main(pid):
         elif k == 'wind_gust': sfx.add(s_wind_gust(d), t, 0.6)
         elif k == 'power_down': sfx.add(s_power_down(), t, 0.7)
         elif k == 'train_depart': sfx.add(s_train_depart(d), t, 0.5)
+        elif k == 'crickets': beds.add(s_crickets(d), t, 0.35, -0.3)
+        elif k == 'forecourt_bed': beds.add(s_bed_wind(d, 90, 500) * 0.7 + s_fluoro(d)[:N(d)], t, 0.42)
+        elif k == 'car_roll': sfx.add(s_car_roll(d), t, 0.62)
+        elif k == 'car_idle': beds.add(norm(s_engine(d, 27, 27), 0.5) * adsr(d, 0.05, 0.12), t, 0.6)
+        elif k == 'meter_tick': sfx.add(s_meter_tick(d, c.get('k0', 0)), t, 0.6)
+        elif k == 'meter_beep': sfx.add(s_meter_beep(), t, 0.6)
+        elif k == 'truck_pass':
+            x, u = s_truck_pass(d); i = N(t); n = min(len(x), len(sfx.L) - i)
+            sfx.L[i:i + n] += x[:n] * 0.4 * np.sqrt(1 - u[:n]); sfx.R[i:i + n] += x[:n] * 0.4 * np.sqrt(u[:n])
         elif k == 'echo': sfx.add(s_echo(voice, c['src0'], c['src1'], c['delays']), c['src0'], 1.0)
     # ducking: beds + sfx dip under the voice
     venv = np.abs(np.pad(voice, (0, max(0, len(sfx.L) - len(voice))))[:len(sfx.L)])
