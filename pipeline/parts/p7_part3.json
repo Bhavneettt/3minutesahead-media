@@ -1,0 +1,65 @@
+{
+ "id": "p7_part3",
+ "series": "PUMP 7",
+ "part": 3,
+ "voice": "am_eric",
+ "speed": 0.94,
+ "lines": [
+  {
+   "id": "L1",
+   "say": "Tonight the car parked one lane closer. Lane two.",
+   "show": "Tonight the car parked one lane closer. Lane 2.",
+   "gap": 0.4
+  },
+  {
+   "id": "L2",
+   "say": "I zoomed in on the plate.",
+   "show": "I zoomed in on the plate.",
+   "gap": 0.3
+  },
+  {
+   "id": "L3",
+   "say": "Too much dust to read it.",
+   "show": "Too much dust to read it.",
+   "gap": 0.35
+  },
+  {
+   "id": "L4",
+   "say": "So I went through it, frame by frame.",
+   "show": "So I went through it, frame by frame.",
+   "gap": 1.5
+  },
+  {
+   "id": "L5",
+   "say": "On the last frame, the dust was gone.",
+   "show": "On the last frame, the dust was gone.",
+   "gap": 0.5
+  },
+  {
+   "id": "L6",
+   "say": "I know that plate.",
+   "show": "I know that plate.",
+   "gap": 0.8
+  },
+  {
+   "id": "L7",
+   "say": "It's the one on my scooter.",
+   "show": "It's the one on my scooter.",
+   "gap": 0.3
+  },
+  {
+   "id": "L8",
+   "say": "Parked right outside the booth.",
+   "show": "Parked right outside the booth.",
+   "gap": 0.0
+  }
+ ],
+ "post": {
+  "title": "Pump 7 Part 3",
+  "caption": "Tonight the car parked one lane closer. Lane 2.\nSend this to someone who drives at night.\n\nPump 7, Part 3. A horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Your number's on that car. A: ride home now, or B: wait in the booth till sunrise? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part03.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part03.jpg"
+ }
+}
