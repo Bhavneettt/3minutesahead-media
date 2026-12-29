@@ -43,7 +43,7 @@ Every reel from Pump 7 onward:
 - Grain at 45% of the old strength, refreshed at 30 Hz, not every frame. On Platform 9 Part 4, about 57% of frame-to-frame change was grain, and that starves Instagram's re-encode.
 - Final encode (`make_reel.sh`): H.264 High 4.2, CRF 17, max 14 Mbps, source frame rate kept, keyframe every 2 s.
 - Motion: eased pans and zooms. Frame-step, rewind and glitch effects for one story beat per part only, and at most a 2-frame flash on cuts.
-- Full cuts: don't drop to ~3.4 Mbps again. Host them as a release asset, or encode separately (see `ops/pump7-bible.md`, Schedule).
+- Full cuts: don't drop to ~3.4 Mbps again. From Pump 7: encode separately at 30 fps, CRF 17, max 6 Mbps (`pipeline/make_fullcut_p7.py`), which keeps a ~2-minute cut under GitHub's 100 MB limit for the raw URL. Use a release asset only if a cut runs much longer.
 - `--quality legacy` reproduces the Camera Three / Platform 9 look exactly, for re-renders only.
 
 ## Hashtags

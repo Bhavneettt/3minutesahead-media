@@ -1,0 +1,14 @@
+{
+ "id": "p7_full",
+ "series": "PUMP 7",
+ "part": "full",
+ "note": "Full cut of Parts 1-5, built by pipeline/make_fullcut_p7.py from the five reels plus premise-free re-renders of the first 3 s of Parts 2-5. Cover: node render.js p7_full --cover 20.9 (web/parts/p7_full.js; copy build/p7_part5/timing.json to build/p7_full/ first).",
+ "post": {
+  "title": "Pump 7 full cut",
+  "caption": "The whole of Pump 7 in one sitting: the white car that only exists on camera, a year of receipts signed Raju, and who's driving it now.\nSend this to someone who drives at night.\n\nA horror story told through a fuel station's CCTV. Follow so you don't miss what's next.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "Who's in the booth now? A: nobody, or B: something wearing his cap? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-full-cut.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-full-cut.jpg"
+ }
+}
