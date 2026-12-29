@@ -8,6 +8,7 @@ import { makeControlRoom, makeLogbook, makeTimetable, makeConcourse, makeWatch }
 // re-encode spends its bitrate on motion, not noise. 'legacy' reproduces the Camera Three / Platform 9 renders exactly.
 const QUALITY = new URLSearchParams(location.search).get('q') === 'legacy' ? 'legacy' : 'hq';
 const HQ = QUALITY === 'hq';
+const NP = new URLSearchParams(location.search).get('np') === '1';   // full-cut segments: no premise strip, header from frame 0
 const GW = HQ ? 1080 : 720, GH = HQ ? 1920 : 1280, OW = 1080, OH = 1920, FPS = 30;
 const GRAIN_K = HQ ? 0.45 : 1.0, GRAIN_HZ = HQ ? 30.0 : 0.0; // 0 = new grain on every rendered frame
 const glc = document.getElementById('gl');
@@ -130,15 +131,15 @@ function recDot(t, label = 'REC') {
   og.font = '38px "Share Tech Mono"'; og.textAlign = 'right'; og.fillText(label, 994, 380); og.restore();
 }
 function header(t, alpha = 1) {
-  if (t < 3.0 || !(COVER ? TXT.coverHeader || TXT.header : TXT.header)) return;
+  if ((t < 3.0 && !NP) || !(COVER ? TXT.coverHeader || TXT.header : TXT.header)) return;
   const label = COVER ? TXT.coverHeader || TXT.header : TXT.header;
-  const a = smooth(3.0, 3.35, t) * alpha;
+  const a = (NP ? 1 : smooth(3.0, 3.35, t)) * alpha;
   og.save(); og.globalAlpha = a; og.font = '800 46px Montserrat'; og.textAlign = 'center'; og.letterSpacing = '3px';
   og.lineWidth = 8; og.strokeStyle = 'rgba(0,0,0,0.85)'; og.strokeText(label, OW / 2, 265);
   og.fillStyle = RED; og.fillText(label, OW / 2, 265); og.restore();
 }
 function premise(t) { // stranger-proof premise strip, first 3 s only (week-2 report, change 2)
-  if (!TXT.premise || t >= 3.0) return;
+  if (!TXT.premise || t >= 3.0 || NP) return;
   const a = 1 - smooth(2.7, 3.0, t);
   og.save(); og.globalAlpha = a; og.textAlign = 'center';
   og.fillStyle = 'rgba(0,0,0,0.72)'; og.fillRect(70, 150, OW - 140, 120);

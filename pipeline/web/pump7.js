@@ -155,7 +155,7 @@ export function makeCar(env) {
   function update(o = {}) {
     const { x = 0, z = 0, door: d = 0, lights = 1, cabin = 0, brake = 0, win = 0 } = o;
     root.position.set(x, 0, z); doorPivot.rotation.y = d;                         // + = swings out towards +z
-    winG.position.y = -0.4 * clamp(win); voidP.visible = win > 0;
+    winG.position.y = -0.4 * clamp(win); voidP.visible = win > 0 && !o.noVoid;
     wheels.forEach(w => { w.rotation.z = -x / WR; });
     lampM.color.setRGB(0.25 + 5 * lights, 0.25 + 4.7 * lights, 0.24 + 4 * lights); beams.forEach(b => { b.material.opacity = 0.85 * lights; });
     tailM.color.setRGB(0.25 + 0.5 * lights + brake, 0.03 + 0.05 * brake, 0.03); tails.forEach(b => { b.material.opacity = 0.35 * lights + 0.6 * brake; });
@@ -289,7 +289,9 @@ export function makeForecourt(renderer) {
   });
   const win = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.35), new THREE.MeshBasicMaterial({ map: wT.tex })); win.position.set(bx - 0.8, 1.75, bz + 0.012); scene.add(win);
   for (const dx of [-1.98, -0.8, 0.38]) box(scene, 0.06, 1.45, 0.06, dark, bx + dx, 1.75, bz + 0.03); box(scene, 2.42, 0.07, 0.24, dark, bx - 0.8, 1.05, bz + 0.1);
-  box(scene, 0.95, 2.1, 0.06, lam(0x3a3f44), bx + 1.4, 1.05, bz + 0.02);
+  const bDoor = new THREE.Group(); bDoor.position.set(bx + 0.925, 0, bz + 0.05); scene.add(bDoor);           // hinged at its left edge, opens out (+z)
+  box(bDoor, 0.95, 2.1, 0.06, lam(0x3a3f44), 0.475, 1.05, 0);
+  const doorway = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 2.1), new THREE.MeshBasicMaterial({ color: 0x9c8a66 })); doorway.position.set(bx + 1.4, 1.05, bz + 0.006); doorway.visible = false; scene.add(doorway);
   const wl = new THREE.PointLight(0xffdf9c, 14, 9, 1.6); wl.position.set(bx - 0.8, 1.8, bz + 1.0); scene.add(wl);
   // truck on the highway
   const truck = new THREE.Group(); truck.position.z = ROAD - 2; scene.add(truck);
@@ -325,6 +327,7 @@ export function makeForecourt(renderer) {
     car.root.visible = !!o.car; if (o.car) car.update(o.car);
     const ml = o.meterLane ?? 4;                                                  // the lane whose meter runs (the car's lane)
     for (const n of [1, 2, 3, 4]) drawMeter(n, n === ml ? (o.litres ?? 0) : 0, n === ml && o.litres != null);
+    bDoor.rotation.y = -1.35 * clamp(o.boothDoor ?? 0); doorway.visible = (o.boothDoor ?? 0) > 0.01;
     booth.update(t, o); scooter.visible = o.scooter !== false; rain.root.visible = !!o.rain;
     if (o.rain) { rain.root.position.set(o.rain.x, 0, o.rain.z); rain.root.rotation.y = o.rain.ry ?? -Math.PI / 2; rain.walk(o.rain.ph ?? 0, 1, 0.5); }
     man.root.visible = !!o.man; torchL.intensity = 0; tg.material.opacity = o.man ? 0.9 : 0;
@@ -395,11 +398,14 @@ function makeBoothInterior(scene, bx, bz) {
   // CCTV monitor: a four-way grid, drawn
   const mon = new THREE.Group(); mon.position.set(bx - 1.6, CY, Z1 - 0.4); mon.rotation.y = 0.25; G.add(mon);
   box(mon, 0.46, 0.34, 0.12, lam(0x111214), 0, 0.27, 0); box(mon, 0.08, 0.1, 0.08, lam(0x111214), 0, 0.05, 0);
-  const mt = canvasTex(512, 384, (g) => {
+  const mt = canvasTex(512, 384);
+  const drawMon = (carQ = -1, carU = 0) => { const g = mt.g;
     g.fillStyle = '#050806'; g.fillRect(0, 0, 512, 384);
     for (let q = 0; q < 4; q++) { const ox = (q % 2) * 256, oy = Math.floor(q / 2) * 192; const gr = g.createLinearGradient(0, oy, 0, oy + 192); gr.addColorStop(0, '#0f1a14'); gr.addColorStop(1, '#3d5246'); g.fillStyle = gr; g.fillRect(ox + 3, oy + 3, 250, 186);
-      g.fillStyle = '#6f8f7d'; for (let k = 0; k < 4; k++) g.fillRect(ox + 30 + k * 55, oy + 110 - q * 6, 14, 50); g.fillStyle = '#cfe8da'; g.font = '18px "Share Tech Mono"'; g.fillText('CAM 0' + (q + 1), ox + 10, oy + 24); }
-  });
+      g.fillStyle = '#6f8f7d'; for (let k = 0; k < 4; k++) g.fillRect(ox + 30 + k * 55, oy + 110 - q * 6, 14, 50); g.fillStyle = '#cfe8da'; g.font = '18px "Share Tech Mono"'; g.fillText('CAM 0' + (q + 1), ox + 10, oy + 24);
+      if (q === carQ) { const cx = ox + lerp(40, 150, carU), cy = oy + 150; g.fillStyle = '#e8fff2'; g.beginPath(); g.roundRect(cx, cy - 22, 74, 30, 8); g.fill(); g.beginPath(); g.roundRect(cx + 14, cy - 40, 42, 22, 6); g.fill(); g.fillStyle = '#fffbe0'; g.fillRect(cx + 70, cy - 14, 6, 6); } }
+    mt.tex.needsUpdate = true; };
+  drawMon(); let monKey = '';
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.28), new THREE.MeshBasicMaterial({ map: mt.tex, color: 0xc8e8d6 })); screen.position.set(0, 0.27, -0.061); screen.rotation.y = Math.PI; mon.add(screen);
   // shelves of stock on the back wall, a stool, a calendar, the ceiling tube
   for (let r = 0; r < 3; r++) { boxMM(G, lam(0x5a4a36), X0 + 0.4, 1.2 + r * 0.45, Z0, X1 - 0.4, 1.23 + r * 0.45, Z0 + 0.32);
@@ -412,6 +418,8 @@ function makeBoothInterior(scene, bx, bz) {
   const IL = new THREE.PointLight(0xffe6bd, 0, 7, 1.5); IL.position.set(bx, H - 0.25, (Z0 + Z1) / 2 + 0.3); G.add(IL);
   const PL2 = new THREE.PointLight(0xfff0d8, 0, 1.6, 1.6); PL2.position.set(PR.x, CY + 0.6, PR.z - 0.4); G.add(PL2);
   function update(t, o) {
+    const mk = o.monCar ? `${o.monCar.q}:${o.monCar.u.toFixed(2)}` : ''; if (mk !== monKey) { monKey = mk; o.monCar ? drawMon(o.monCar.q, o.monCar.u) : drawMon(); }
+    const off = clamp(o.monOff ?? 0); screen.visible = off < 1; screen.scale.set(1 + off * 0.1, Math.max(0.012, 1 - off * 1.15), 1); screen.material.color.setRGB(0.78 + off * 2, 0.91 + off * 2, 0.84 + off * 2);
     const inside = !!o.inside; IL.intensity = inside ? 15 * (1 + 0.02 * vnoise(t * 6, 3)) : 0; PL2.intensity = inside ? 2.5 : 0;
     const r = o.receipt;
     paper.visible = !!r && r.prog > 0.001;
@@ -423,7 +431,7 @@ function makeBoothInterior(scene, bx, bz) {
       led.material.emissiveIntensity = r.printing ? (Math.floor(t * 8) % 2 ? 1.5 : 0.2) : 1;
     }
   }
-  return { update, PR: V(PR.x, CY + 0.12, PR.z - 0.05), paperPivot, CY, X0, X1, Z0, Z1, reg };
+  return { update, PR: V(PR.x, CY + 0.12, PR.z - 0.05), paperPivot, CY, X0, X1, Z0, Z1, reg, mon, screen };
 }
 
 // ---------------------------------------------------------------- his scooter (rear plate faces -z)

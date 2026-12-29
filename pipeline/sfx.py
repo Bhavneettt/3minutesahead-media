@@ -406,6 +406,26 @@ def s_paper(d):
     t = tt(d); env = np.clip(np.sin(2 * np.pi * 1.6 * t) * 2 - 0.4, 0, 1) ** 1.5
     return norm(filt(white(d), 'bp', [1200, 7000]) * filt(env, 'lp', 20), 0.3)
 
+def s_car_door(close=True):
+    """A small car's door: latch click + creak (open) or a padded thunk (close)."""
+    if close:
+        d = 0.7; t = tt(d); x = np.sin(2 * np.pi * 62 * t) * decay(d, 0.06) * 1.4 + filt(white(d), 'bp', [150, 1200]) * decay(d, 0.03)
+        lat = s_click(1900, 0.5); x[:len(lat)] += lat * 0.6
+        return reverb(norm(x, 0.8), 0.9, 0.25)
+    d = 0.9; t = tt(d); lat = s_click(1500, 0.6); x = np.zeros(N(d)); x[:len(lat)] += lat
+    f = np.interp(t, [0, d], [380, 260]); cr = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * np.interp(t, [0, 0.1, 0.6, d], [0, 0.35, 0.2, 0])
+    x += filt(cr, 'bp', [300, 2500]) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t))
+    return reverb(norm(x, 0.5), 1.0, 0.3)
+
+def s_creak(d=1.1):
+    t = tt(d); f = np.interp(t, [0, d * 0.4, d], [180, 240, 150]) * (1 + 0.04 * np.sin(2 * np.pi * 7 * t))
+    x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (np.sin(2 * np.pi * 21 * t) > -0.3)
+    return reverb(norm(filt(x, 'bp', [200, 3000]) * adsr(d, 0.05, 0.3), 0.45), 1.2, 0.35)
+
+def s_cloth(d=0.8):
+    x = filt(white(d), 'bp', [500, 5000]) * np.sin(np.linspace(0, np.pi, N(d))) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tt(d)))
+    return norm(x, 0.4)
+
 
 def main(pid):
     out_dir = os.path.join(HERE, 'build', pid)
@@ -471,6 +491,9 @@ def main(pid):
         elif k == 'window_motor': sfx.add(s_window_motor(d), t, 0.7)
         elif k == 'date_roll': sfx.add(s_date_roll(d), t, 0.45)
         elif k == 'paper': sfx.add(s_paper(d), t, 0.5)
+        elif k == 'car_door': sfx.add(s_car_door(c.get('close', True)), t, 0.6 * c.get('gain', 1))
+        elif k == 'creak': sfx.add(s_creak(), t, 0.5)
+        elif k == 'cloth': sfx.add(s_cloth(d), t, 0.6)
         elif k == 'echo': sfx.add(s_echo(voice, c['src0'], c['src1'], c['delays']), c['src0'], 1.0)
     # ducking: beds + sfx dip under the voice
     venv = np.abs(np.pad(voice, (0, max(0, len(sfx.L) - len(voice))))[:len(sfx.L)])

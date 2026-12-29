@@ -1,4 +1,4 @@
-// Render a part: node render.js <partId> [--stills 0.5,3,9] [--from s --to s] [--quality hq|legacy] [--fps 60]
+// Render a part: node render.js <partId> [--stills 0.5,3,9] [--from s --to s] [--out name.mp4] [--quality hq|legacy] [--fps 60] [--nopremise]
 // --quality hq (default): 60 fps, full-res render, light grain. --quality legacy: the old 30 fps / 720p-upscaled look.
 // Serves the pipeline folder over http, drives web/index.html in headless Chromium,
 // pipes JPEG frames into ffmpeg -> build/<id>/video.mp4 (silent), and writes cues.json.
@@ -10,6 +10,7 @@ const id = args[0];
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const quality = opt('--quality', 'hq') === 'legacy' ? 'legacy' : 'hq';
 const fps = +opt('--fps', quality === 'hq' ? 60 : 30);
+const np = args.includes('--nopremise');   // full-cut openings: no premise strip, header from frame 0
 const jpegQ = quality === 'hq' ? 0.97 : 0.92;
 const OUT = path.join(ROOT, 'build', id);
 
@@ -28,7 +29,7 @@ const srv = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/web/index.html?q=${quality}`);
+  await page.goto(`http://127.0.0.1:${port}/web/index.html?q=${quality}${np ? '&np=1' : ''}`);
   await page.waitForFunction(() => window.__ready && window.setup, null, { timeout: 60000 });
   const info = await page.evaluate(([u, pid]) => window.setup(u, pid), [`/build/${id}/timing.json`, id]);
   fs.writeFileSync(path.join(OUT, 'cues.json'), JSON.stringify({ dur: info.dur, cues: info.cues, shots: info.shots }, null, 1));
