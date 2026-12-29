@@ -139,5 +139,16 @@
   "time_ist": "21:00",
   "status": "queued",
   "approved_note": "owner approved Pump 7 Part 1 on 2026-12-29 ('Pump it')"
+ },
+ "2026-12-30": {
+  "title": "Pump 7 Part 2",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part02.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part02.jpg",
+  "caption": "After 3, you don't leave the booth. I left.\nSend this to someone who drives at night.\n\nPump 7, Part 2. A horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "It printed on its own. A: read the receipt, or B: bin it unread? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "time_ist": "21:00",
+  "status": "queued",
+  "approved_note": "Rendered 2026-12-29 at the owner's request ('Pump it. Also render 2,3 and 4'); posts under the standing 'post everyday'."
  }
 }

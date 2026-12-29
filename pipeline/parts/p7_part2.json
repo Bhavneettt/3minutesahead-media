@@ -1,0 +1,65 @@
+{
+ "id": "p7_part2",
+ "series": "PUMP 7",
+ "part": 2,
+ "voice": "am_eric",
+ "speed": 0.94,
+ "lines": [
+  {
+   "id": "L1",
+   "say": "After three, you don't leave the booth. I left.",
+   "show": "After 3, you don't leave the booth. I left.",
+   "gap": 0.4
+  },
+  {
+   "id": "L2",
+   "say": "I filmed lane three on my phone.",
+   "show": "I filmed lane 3 on my phone.",
+   "gap": 0.3
+  },
+  {
+   "id": "L3",
+   "say": "Nothing there. Just the meter, counting.",
+   "show": "Nothing there. Just the meter, counting.",
+   "gap": 0.35
+  },
+  {
+   "id": "L4",
+   "say": "But camera four saw the car.",
+   "show": "But camera 4 saw the car.",
+   "gap": 0.25
+  },
+  {
+   "id": "L5",
+   "say": "One lane closer than last night.",
+   "show": "One lane closer than last night.",
+   "gap": 0.5
+  },
+  {
+   "id": "L6",
+   "say": "Then the meter stopped at three point three three.",
+   "show": "Then the meter stopped at 3.33.",
+   "gap": 0.45
+  },
+  {
+   "id": "L7",
+   "say": "And inside the booth, the printer started printing.",
+   "show": "And inside the booth, the printer started printing.",
+   "gap": 0.5
+  },
+  {
+   "id": "L8",
+   "say": "Lane three. Three point three three litres. No name.",
+   "show": "Lane 3. 3.33 litres. No name.",
+   "gap": 0.0
+  }
+ ],
+ "post": {
+  "title": "Pump 7 Part 2",
+  "caption": "After 3, you don't leave the booth. I left.\nSend this to someone who drives at night.\n\nPump 7, Part 2. A horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "It printed on its own. A: read the receipt, or B: bin it unread? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part02.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part02.jpg"
+ }
+}

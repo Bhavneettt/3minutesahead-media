@@ -371,6 +371,42 @@ def s_truck_pass(d):
     return norm(x * amp, 0.6), u
 
 
+def s_printer(d):
+    """A thermal receipt printer: stepper whine in line-feed bursts, paper hiss, a cutter snap at the end."""
+    t = tt(d); x = np.zeros(N(d + 0.4))
+    gate = ((np.floor(t * 11) % 3) != 2).astype(float); gate = filt(gate, 'lp', 60)
+    f = 820 + 240 * np.sin(2 * np.pi * 0.7 * t)
+    step = signal.square(2 * np.pi * np.cumsum(f) / SR) * 0.35 + signal.sawtooth(2 * np.pi * np.cumsum(f * 0.5) / SR) * 0.25
+    body = filt(step, 'bp', [300, 4500]) * gate + filt(white(d), 'bp', [2500, 8000]) * 0.18 * gate
+    x[:N(d)] += body * adsr(d, 0.02, 0.05)
+    snap = filt(white(0.06), 'hp', 1500) * decay(0.06, 0.01) * 2.5 + np.sin(2 * np.pi * 900 * tt(0.06)) * decay(0.06, 0.015)
+    i = N(d + 0.08); x[i:i + len(snap)] += snap[:len(x) - i]
+    return reverb(norm(x, 0.5), 0.6, 0.2)
+
+def s_window_motor(d):
+    """A car's power window going down: a strained small motor, glass rubbing in the seal."""
+    t = tt(d); f = np.interp(t, [0, 0.15, d], [70, 118, 108])
+    m = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.3
+    rub = filt(white(d), 'bp', [900, 3200]) * (0.25 + 0.15 * np.sin(2 * np.pi * 6 * t))
+    x = filt(m, 'bp', [80, 1600]) + rub
+    thunk = np.zeros(N(d + 0.3)); th = s_step(0.8); thunk[N(d):N(d) + len(th)] += th[:len(thunk) - N(d)]
+    out = np.zeros(N(d + 0.3)); out[:N(d)] = x * adsr(d, 0.05, 0.08); out += thunk * 0.8
+    return reverb(norm(out, 0.5), 0.7, 0.2)
+
+def s_date_roll(d):
+    """Archive dates spinning past: fast soft ticks that slow at the end."""
+    t = tt(d); rate = np.interp(t, [0, d * 0.75, d], [26, 22, 4]); ph = np.cumsum(rate) / SR
+    hits = np.where(np.diff(np.floor(ph), prepend=0) > 0)[0]; x = np.zeros(N(d + 0.2))
+    for h in hits:
+        c = s_click(1500 + rng.random() * 400, 0.3); x[h:h + len(c)] += c[:len(x) - h]
+    return norm(x, 0.4)
+
+def s_paper(d):
+    """Thermal slips shuffled on a counter."""
+    t = tt(d); env = np.clip(np.sin(2 * np.pi * 1.6 * t) * 2 - 0.4, 0, 1) ** 1.5
+    return norm(filt(white(d), 'bp', [1200, 7000]) * filt(env, 'lp', 20), 0.3)
+
+
 def main(pid):
     out_dir = os.path.join(HERE, 'build', pid)
     cue = json.load(open(os.path.join(out_dir, 'cues.json')))
@@ -431,6 +467,10 @@ def main(pid):
         elif k == 'truck_pass':
             x, u = s_truck_pass(d); i = N(t); n = min(len(x), len(sfx.L) - i)
             sfx.L[i:i + n] += x[:n] * 0.4 * np.sqrt(1 - u[:n]); sfx.R[i:i + n] += x[:n] * 0.4 * np.sqrt(u[:n])
+        elif k == 'printer': sfx.add(s_printer(d), t, 0.65, -0.15)
+        elif k == 'window_motor': sfx.add(s_window_motor(d), t, 0.7)
+        elif k == 'date_roll': sfx.add(s_date_roll(d), t, 0.45)
+        elif k == 'paper': sfx.add(s_paper(d), t, 0.5)
         elif k == 'echo': sfx.add(s_echo(voice, c['src0'], c['src1'], c['delays']), c['src0'], 1.0)
     # ducking: beds + sfx dip under the voice
     venv = np.abs(np.pad(voice, (0, max(0, len(sfx.L) - len(voice))))[:len(sfx.L)])

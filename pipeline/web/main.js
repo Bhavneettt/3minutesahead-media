@@ -289,6 +289,7 @@ function frame(t) {
   if (out.warn && !COVER) warn(t, out.warn);
   if (out.ret) reticle(OW / 2, OH / 2 - 60, out.ret.w, out.ret.h, t, out.ret.label);
   if (out.tags) for (const g of out.tags) tag(g);
+  if (out.draw) out.draw(og, t, COVER);                 // part-specific overlay (Pump 7: phone camera UI)
   header(COVER ? 99 : t);
   if (!COVER) premise(t);
   if (COVER) { coverText(); return; }

@@ -90,8 +90,12 @@ export function makeCar(env) {
   // driver's door: its own group, hinged at the front edge
   const doorPivot = new THREE.Group(); doorPivot.position.set(0.88, 0, HW); root.add(doorPivot);
   const door = new THREE.Group(); door.position.set(-0.88, 0, -HW); doorPivot.add(door);
-  panel(poly(DOOR), paint, HW, door); panel(poly(DOOR), inner, HW - 0.05, door);
-  panel(poly(WIN_F), glass, HW + 0.012, door); panel(poly(WIN_F), glass, HW - 0.062, door);
+  // the door skin has a real window opening; the glass sits between the skin and the trim and can drop into the door
+  const dOut = poly(DOOR); dOut.holes.push(poly(WIN_F, THREE.Path)); panel(dOut, paint, HW, door);
+  const dIn = poly(DOOR); dIn.holes.push(poly(WIN_F, THREE.Path)); panel(dIn, inner, HW - 0.05, door);
+  const winG = new THREE.Group(); door.add(winG); panel(poly(WIN_F), std({ color: 0x252d31, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.7 }), HW - 0.025, winG);
+  const voidM = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });          // the cabin behind the driver's window: no light gets in
+  const voidP = panel(poly(WIN_F), voidM, HW - 0.07, door);
   box(door, 0.16, 0.026, 0.03, trim, 0.06, 0.88, HW + 0.014);
   box(door, 0.5, 0.05, 0.06, lam(0x2a2c2f), 0.35, 0.78, HW - 0.09);
   box(door, 0.02, 1.04, 0.05, trim, -0.115, 0.83, HW - 0.025);
@@ -135,7 +139,9 @@ export function makeCar(env) {
   const plateT = canvasTex(320, 80);
   const setPlate = (txt, dusty = 0) => {
     const g = plateT.g; g.fillStyle = '#e8e8e2'; g.fillRect(0, 0, 320, 80); g.strokeStyle = '#111'; g.lineWidth = 4; g.strokeRect(4, 4, 312, 72);
-    g.fillStyle = '#111'; g.font = 'bold 48px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillText(txt, 160, 57); g.textAlign = 'left';
+    g.fillStyle = '#111'; g.font = 'bold 48px "Share Tech Mono", monospace'; g.textAlign = 'center';
+    const tw = g.measureText(txt).width, sx = Math.min(1, 292 / Math.max(1, tw));
+    g.save(); g.translate(160, 57); g.scale(sx, 1); g.fillText(txt, 0, 0); g.restore(); g.textAlign = 'left';
     if (dusty) for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(120,104,84,${hash(i) * 0.5 * dusty})`; const r = 4 + hash(i + 3) * 16; g.fillRect(hash(i + 1) * 320 - 8, hash(i + 2) * 80 - 8, r, r); }
     plateT.tex.needsUpdate = true;
   };
@@ -147,8 +153,9 @@ export function makeCar(env) {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(4.9, 2.7), new THREE.MeshBasicMaterial({ map: shT.tex, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; root.add(sh);
   const spot = new THREE.SpotLight(0xfff0d0, 0, 26, 0.5, 0.7, 1.1); spot.position.set(1.9, 0.75, 0); spot.target.position.set(9, 0.0, 0); root.add(spot, spot.target);
   function update(o = {}) {
-    const { x = 0, z = 0, door: d = 0, lights = 1, cabin = 0, brake = 0 } = o;
+    const { x = 0, z = 0, door: d = 0, lights = 1, cabin = 0, brake = 0, win = 0 } = o;
     root.position.set(x, 0, z); doorPivot.rotation.y = d;                         // + = swings out towards +z
+    winG.position.y = -0.4 * clamp(win); voidP.visible = win > 0;
     wheels.forEach(w => { w.rotation.z = -x / WR; });
     lampM.color.setRGB(0.25 + 5 * lights, 0.25 + 4.7 * lights, 0.24 + 4 * lights); beams.forEach(b => { b.material.opacity = 0.85 * lights; });
     tailM.color.setRGB(0.25 + 0.5 * lights + brake, 0.03 + 0.05 * brake, 0.03); tails.forEach(b => { b.material.opacity = 0.35 * lights + 0.6 * brake; });
@@ -246,7 +253,7 @@ export function makeForecourt(renderer) {
       const hose = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.31, 1.0, s * 0.35), V(0.46, 0.7, s * 0.4), V(0.52, 0.25, s * 0.38), V(0.56, 0.35, s * 0.3), V(0.53, 1.2, s * 0.2), V(0.45, 1.78, s * 0.1)]), 30, 0.021, 7); d.add(new THREE.Mesh(hose, dark));
     }
     const mg = glow(d, 0xffc020, 1.5, 0, 1.46, -0.45, 0);
-    const ml = new THREE.PointLight(0xffc84a, 0, 3.2, 1.4); ml.position.set(0, 1.45, -0.75); if (n === 4) d.add(ml);
+    const ml = new THREE.PointLight(0xffc84a, 0, 3.2, 1.4); ml.position.set(0, 1.45, -0.75); d.add(ml);
     meters[n] = { t: mt, g: mg, l: ml, last: '' };
     // pillar on the island, with the lane number
     boxMM(scene, lam(0xc4c8c4), -4.1, 0, z - 0.17, -3.76, CH, z + 0.17);
@@ -292,6 +299,18 @@ export function makeForecourt(renderer) {
   const tb = [glow(truck, 0xfff0d0, 5, 4.5, 1.1, -0.8, 0.9), glow(truck, 0xfff0d0, 5, 4.5, 1.1, 0.8, 0.9)];
   const tl = new THREE.SpotLight(0xfff0d0, 160, 60, 0.6, 0.8, 1.1); tl.position.set(4.6, 1.3, 0); tl.target.position.set(20, 0.3, -3); truck.add(tl, tl.target);
 
+  // the booth interior (Parts 2+). The exterior box is front-face only, so from inside it is invisible; from outside the
+  // window texture hides all of this. Interior light only when a shot is inside (o.inside).
+  const booth = makeBoothInterior(scene, bx, bz);
+  // his scooter, parked nose-out in front of the booth window: the rear plate faces the window (Part 3 payoff)
+  const scooter = makeScooter(); scooter.position.set(0.75, 0, -18.25); scene.add(scooter);
+  // the yellow raincoat (universe cameo): a muted yellow coat with a hood, a little self-lit so it reads on a dark road
+  const rain = new Human({ shirt: 0xb8952a, pants: 0x2a2a22, skin: 0x6a5040, hair: 0x0d0d0d });
+  const coatM = lam(0xb8952a, { emissive: 0x7a5e14 }); rain.root.traverse(o => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0xb8952a) o.material = coatM; });
+  box(rain.hips, 0.44, 0.6, 0.28, coatM, 0, -0.24, 0);
+  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), coatM); hood.position.set(0, 0.13, -0.02); rain.head.add(hood);
+  soften(rain.root, 0.2); rain.root.visible = false; scene.add(rain.root);
+
   const car = makeCar(env); scene.add(car.root);
   const man = new Human({ shirt: 0x3d5f86, pants: 0x1a1d22, skin: 0x8a6248, hair: 0x0d0d0d }); scene.add(man.root);
   const capM = lam(0x23456b); const cap = new THREE.Mesh(new THREE.SphereGeometry(0.128, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.45), capM); cap.scale.set(0.97, 1.05, 1.08); cap.position.set(0, 0.155, -0.005); man.head.add(cap); box(man.head, 0.17, 0.014, 0.1, capM, 0, 0.19, 0.15);
@@ -304,12 +323,154 @@ export function makeForecourt(renderer) {
 
   function update(t, o = {}) {
     car.root.visible = !!o.car; if (o.car) car.update(o.car);
-    for (const n of [1, 2, 3]) drawMeter(n, 0, false);
-    drawMeter(4, o.litres ?? 0, o.litres != null);
+    const ml = o.meterLane ?? 4;                                                  // the lane whose meter runs (the car's lane)
+    for (const n of [1, 2, 3, 4]) drawMeter(n, n === ml ? (o.litres ?? 0) : 0, n === ml && o.litres != null);
+    booth.update(t, o); scooter.visible = o.scooter !== false; rain.root.visible = !!o.rain;
+    if (o.rain) { rain.root.position.set(o.rain.x, 0, o.rain.z); rain.root.rotation.y = o.rain.ry ?? -Math.PI / 2; rain.walk(o.rain.ph ?? 0, 1, 0.5); }
     man.root.visible = !!o.man; torchL.intensity = 0; tg.material.opacity = o.man ? 0.9 : 0;
     const fl = (o.flicker ?? 0); const k = 1 - fl * (hash(Math.floor(t * 24)) > 0.45 ? 0.8 : 0.1);
     PL.forEach((p, i) => { p.intensity = p.userData.i * k * (1 + 0.015 * vnoise(t * 5, i)); }); tubeM.color.setRGB(1.7 * k, 1.85 * k, 1.78 * k);
     ir.intensity = o.ir ?? 0; truck.visible = o.truck != null; if (o.truck != null) truck.position.x = o.truck;
   }
-  return { scene, update, car, man, torchL, drawMeter, truck, env };
+  return { scene, update, car, man, torchL, drawMeter, truck, env, booth, scooter, rain };
+}
+
+// ---------------------------------------------------------------- thermal receipts
+// d: { date, time, lane, litres, att, sign } -> a 300x760 canvas texture. lane 'BOOTH' prints no fuel lines.
+export const RATE = 98.4;
+export function receiptTex(d) {
+  return canvasTex(300, 760, (g) => drawReceipt(g, d));
+}
+export function drawReceipt(g, d, upto = 99) {
+  g.fillStyle = '#efece3'; g.fillRect(0, 0, 300, 760);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(90,80,60,${hash(i + (d.seed || 0)) * 0.05})`; g.fillRect(hash(i + 1) * 300, hash(i + 2) * 760, 2, 2); }
+  const ink = d.fade ? `rgba(40,40,44,${1 - d.fade})` : '#2b2b30';
+  g.fillStyle = ink; g.textAlign = 'center';
+  let y = 58, n = 0; const L = (txt, font = '26px "Share Tech Mono"', align = 'center', x = 150) => { if (n++ >= upto) return; g.font = font; g.textAlign = align; g.fillText(txt, x, y); y += 36; };
+  const KV = (k, v, big) => { if (n++ >= upto) return; g.font = big ? 'bold 34px "Share Tech Mono"' : '26px "Share Tech Mono"'; g.textAlign = 'left'; g.fillText(k, 22, y); g.textAlign = 'right'; g.fillText(v, 278, y); y += big ? 46 : 36; };
+  L('HIGHWAY 7 FUELS', 'bold 30px "Share Tech Mono"'); L('NH 7  -  OPEN 24 HRS'); L('--------------------');
+  KV('DATE', d.date); KV('TIME', d.time || '03:33:00');
+  if (d.lane === 'BOOTH') { y += 8; KV('PUMP', 'BOOTH', true); KV('LITRES', '----'); KV('AMOUNT', '----'); }
+  else { KV('PUMP', d.lane, true); KV('PRODUCT', 'PETROL'); KV('LITRES', (d.litres ?? 3.33).toFixed(2)); KV('RATE', RATE.toFixed(2)); KV('AMOUNT', ((d.litres ?? 3.33) * RATE).toFixed(2)); }
+  L('--------------------'); KV('ATTENDANT', d.att || '______');
+  if (n++ < upto) { g.font = '26px "Share Tech Mono"'; g.textAlign = 'left'; g.fillText('SIGN', 22, y + 18); g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(96, y + 22); g.lineTo(278, y + 22); g.stroke(); if (d.sign) { g.font = '54px Caveat'; g.fillStyle = '#1d2f63'; g.fillText(d.sign, 112, y + 12); g.fillStyle = ink; } y += 64; }
+  L('THANK YOU. DRIVE SAFE.'); L('* * * * *');
+  g.textAlign = 'left';
+}
+
+// ---------------------------------------------------------------- booth interior
+function makeBoothInterior(scene, bx, bz) {
+  const G = new THREE.Group(); scene.add(G);
+  const X0 = bx - 2.38, X1 = bx + 2.38, Z0 = bz - 2.98, Z1 = bz - 0.03, H = 2.98;   // inner faces
+  const WX0 = bx - 1.95, WX1 = bx + 0.35, WY0 = 1.075, WY1 = 2.425;                  // the window opening
+  const wallT = canvasTex(256, 256, (g) => { g.fillStyle = '#b9b19c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(60,50,30,${hash(i) * 0.07})`; g.fillRect(hash(i + 1) * 256, hash(i + 2) * 256, 3, 3); } g.fillStyle = 'rgba(70,60,40,0.25)'; g.fillRect(0, 210, 256, 46); });
+  wallT.tex.wrapS = wallT.tex.wrapT = THREE.RepeatWrapping; wallT.tex.repeat.set(2, 1);
+  const wall = lam(0xffffff, { map: wallT.tex }), dark = lam(0x15171a);
+  boxMM(G, wall, X0, 0, Z0 - 0.02, X1, H, Z0);                                       // back
+  boxMM(G, wall, X0 - 0.02, 0, Z0, X0, H, Z1); boxMM(G, wall, X1, 0, Z0, X1 + 0.02, H, Z1);   // sides
+  boxMM(G, lam(0x9d988a), X0, H, Z0, X1, H + 0.02, Z1);                               // ceiling
+  for (const [a, b, c, d] of [[X0, 0, X1, WY0], [X0, WY1, X1, H], [X0, WY0, WX0, WY1], [WX1, WY0, X1, WY1]]) boxMM(G, wall, a, b, Z1 - 0.02, c, d, Z1);
+  const flT = canvasTex(256, 256, (g) => { g.fillStyle = '#3d3a33'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#2a2822'; g.lineWidth = 3; for (let x = 0; x <= 256; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.moveTo(0, x); g.lineTo(256, x); g.stroke(); } });
+  flT.tex.wrapS = flT.tex.wrapT = THREE.RepeatWrapping; flT.tex.repeat.set(3, 2);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0), lam(0xffffff, { map: flT.tex })); fl.rotation.x = -Math.PI / 2; fl.position.set(bx, 0.006, (Z0 + Z1) / 2); G.add(fl);
+  // the inside of the door (front wall, right of the window)
+  boxMM(G, lam(0x3a3f44), bx + 0.95, 0, Z1 - 0.04, bx + 1.9, 2.1, Z1 - 0.02); box(G, 0.04, 0.16, 0.04, lam(0x999999), bx + 1.05, 1.0, Z1 - 0.07);
+  // counter under the window
+  const CY = 1.0;
+  boxMM(G, lam(0x4d3f30), X0, 0, Z1 - 0.62, bx + 0.85, CY - 0.04, Z1 - 0.02);
+  boxMM(G, lam(0x7a6650), X0, CY - 0.04, Z1 - 0.68, bx + 0.85, CY, Z1 - 0.02);
+  // red register
+  const reg = new THREE.Group(); reg.position.set(bx + 0.25, CY, Z1 - 0.38); G.add(reg);
+  box(reg, 0.42, 0.12, 0.4, lam(0x8a1a16), 0, 0.06, 0); const kp = box(reg, 0.36, 0.1, 0.24, lam(0x6d1411), 0, 0.15, -0.06); kp.rotation.x = -0.35;
+  box(reg, 0.22, 0.12, 0.04, lam(0x101010), 0, 0.26, 0.12); box(reg, 0.18, 0.06, 0.01, emis(0x40ff90, 0.8), 0, 0.27, 0.098);
+  // receipt printer + the paper it feeds out
+  const PR = V(bx - 0.95, CY, Z1 - 0.42);
+  box(G, 0.17, 0.12, 0.2, lam(0x1c1d20), PR.x, CY + 0.06, PR.z); box(G, 0.12, 0.01, 0.01, lam(0x050505), PR.x, CY + 0.121, PR.z - 0.05);
+  const led = box(G, 0.015, 0.015, 0.01, emis(0x30ff60, 1), PR.x + 0.06, CY + 0.09, PR.z - 0.101);
+  const rc = canvasTex(300, 760); const rcM = new THREE.MeshLambertMaterial({ map: rc.tex, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: rc.tex, emissiveIntensity: 0.12 });
+  const paperPivot = new THREE.Group(); paperPivot.position.set(PR.x, CY + 0.123, PR.z - 0.05); paperPivot.rotation.x = 0.3; G.add(paperPivot);
+  const RL = 0.29;                                                                    // full receipt length (m), 80 mm wide
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.08, RL), rcM); paper.rotation.y = Math.PI; paperPivot.add(paper);
+  let rcKey = '';
+  // CCTV monitor: a four-way grid, drawn
+  const mon = new THREE.Group(); mon.position.set(bx - 1.6, CY, Z1 - 0.4); mon.rotation.y = 0.25; G.add(mon);
+  box(mon, 0.46, 0.34, 0.12, lam(0x111214), 0, 0.27, 0); box(mon, 0.08, 0.1, 0.08, lam(0x111214), 0, 0.05, 0);
+  const mt = canvasTex(512, 384, (g) => {
+    g.fillStyle = '#050806'; g.fillRect(0, 0, 512, 384);
+    for (let q = 0; q < 4; q++) { const ox = (q % 2) * 256, oy = Math.floor(q / 2) * 192; const gr = g.createLinearGradient(0, oy, 0, oy + 192); gr.addColorStop(0, '#0f1a14'); gr.addColorStop(1, '#3d5246'); g.fillStyle = gr; g.fillRect(ox + 3, oy + 3, 250, 186);
+      g.fillStyle = '#6f8f7d'; for (let k = 0; k < 4; k++) g.fillRect(ox + 30 + k * 55, oy + 110 - q * 6, 14, 50); g.fillStyle = '#cfe8da'; g.font = '18px "Share Tech Mono"'; g.fillText('CAM 0' + (q + 1), ox + 10, oy + 24); }
+  });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.28), new THREE.MeshBasicMaterial({ map: mt.tex, color: 0xc8e8d6 })); screen.position.set(0, 0.27, -0.061); screen.rotation.y = Math.PI; mon.add(screen);
+  // shelves of stock on the back wall, a stool, a calendar, the ceiling tube
+  for (let r = 0; r < 3; r++) { boxMM(G, lam(0x5a4a36), X0 + 0.4, 1.2 + r * 0.45, Z0, X1 - 0.4, 1.23 + r * 0.45, Z0 + 0.32);
+    for (let i = 0; i < 20; i++) { const h = 0.14 + hash(i + r * 31) * 0.16; box(G, 0.13, h, 0.18, lam([0x7d3a2c, 0x3c5a7d, 0x8a7a2e, 0x41673f, 0xb0b0a8][(i + r) % 5]), X0 + 0.55 + i * 0.2, 1.23 + r * 0.45 + h / 2, Z0 + 0.16); } }
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 16), lam(0x262626)); st.position.set(bx + 1.6, 0.72, Z1 - 1.6); G.add(st);
+  const stl = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 8), lam(0x777777)); stl.position.set(bx + 1.6, 0.36, Z1 - 1.6); G.add(stl);
+  const calT = canvasTex(128, 160, (g) => { g.fillStyle = '#e8e4d8'; g.fillRect(0, 0, 128, 160); g.fillStyle = '#9a1c1c'; g.fillRect(0, 0, 128, 34); g.fillStyle = '#fff'; g.font = 'bold 20px sans-serif'; g.fillText('DEC 2026', 14, 24); g.fillStyle = '#333'; g.font = '12px sans-serif'; for (let d = 0; d < 31; d++) g.fillText(String(d + 1), 10 + (d % 7) * 16, 52 + Math.floor(d / 7) * 22); });
+  const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.38), lam(0xffffff, { map: calT.tex })); cal.position.set(X0 + 0.021, 1.7, Z1 - 1.0); cal.rotation.y = Math.PI / 2; G.add(cal);
+  box(G, 1.2, 0.04, 0.1, new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.1, 1.8) }), bx, H - 0.03, (Z0 + Z1) / 2);
+  const IL = new THREE.PointLight(0xffe6bd, 0, 7, 1.5); IL.position.set(bx, H - 0.25, (Z0 + Z1) / 2 + 0.3); G.add(IL);
+  const PL2 = new THREE.PointLight(0xfff0d8, 0, 1.6, 1.6); PL2.position.set(PR.x, CY + 0.6, PR.z - 0.4); G.add(PL2);
+  function update(t, o) {
+    const inside = !!o.inside; IL.intensity = inside ? 15 * (1 + 0.02 * vnoise(t * 6, 3)) : 0; PL2.intensity = inside ? 2.5 : 0;
+    const r = o.receipt;
+    paper.visible = !!r && r.prog > 0.001;
+    if (r) {
+      const key = JSON.stringify(r.data); if (key !== rcKey) { rcKey = key; drawReceipt(rc.g, r.data); rc.tex.needsUpdate = true; }
+      const p = clamp(r.prog); paper.scale.y = Math.max(0.001, p); paper.position.y = RL * p / 2;
+      rc.tex.repeat.set(1, Math.max(0.001, p)); rc.tex.offset.set(0, 1 - p);
+      paperPivot.rotation.x = 0.12 + 0.38 * p;                                        // it leans away (towards the window) as it gets longer
+      led.material.emissiveIntensity = r.printing ? (Math.floor(t * 8) % 2 ? 1.5 : 0.2) : 1;
+    }
+  }
+  return { update, PR: V(PR.x, CY + 0.12, PR.z - 0.05), paperPivot, CY, X0, X1, Z0, Z1, reg };
+}
+
+// ---------------------------------------------------------------- his scooter (rear plate faces -z)
+export function makeScooter() {
+  const g = new THREE.Group();
+  const body = lam(0x8f1f24), dark = lam(0x121212), chrome = lam(0x9a9da0);
+  const ax = (o) => o;
+  // wheels at z = -0.62 (rear) and +0.64 (front)
+  for (const z of [-0.62, 0.64]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.11, 22), dark); w.rotation.z = Math.PI / 2; w.position.set(0, 0.22, z); g.add(w); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.115, 14), chrome); h.rotation.z = Math.PI / 2; h.position.set(0, 0.22, z); g.add(h); }
+  boxMM(g, dark, -0.18, 0.2, -0.25, 0.18, 0.28, 0.35);                                    // floorboard
+  const rear = box(g, 0.4, 0.42, 0.75, body, 0, 0.55, -0.48);                             // rear body
+  const seat = box(g, 0.32, 0.1, 0.62, lam(0x1a1a1a), 0, 0.81, -0.42);
+  const apron = box(g, 0.42, 0.75, 0.14, body, 0, 0.62, 0.42); apron.rotation.x = -0.2;
+  box(g, 0.1, 0.12, 0.3, body, 0, 0.42, 0.62);                                             // front mudguard
+  const stem = box(g, 0.06, 0.4, 0.06, dark, 0, 1.05, 0.48); stem.rotation.x = -0.25;
+  box(g, 0.66, 0.06, 0.08, dark, 0, 1.24, 0.52); box(g, 0.18, 0.1, 0.12, body, 0, 1.16, 0.58);
+  for (const s of [-1, 1]) box(g, 0.05, 0.12, 0.02, chrome, s * 0.22, 1.36, 0.52);
+  const tail = box(g, 0.24, 0.06, 0.03, emis(0xff2a18, 0.6), 0, 0.72, -0.86);
+  const pt = canvasTex(320, 80); const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), lam(0xffffff, { map: pt.tex }));
+  pm.position.set(0, 0.6, -0.865); pm.rotation.y = Math.PI; g.add(pm);
+  g.userData.setPlate = (txt) => { const c = pt.g; c.fillStyle = '#e8e8e2'; c.fillRect(0, 0, 320, 80); c.strokeStyle = '#111'; c.lineWidth = 4; c.strokeRect(4, 4, 312, 72); c.fillStyle = '#111'; c.font = 'bold 48px "Share Tech Mono", monospace'; c.textAlign = 'center'; const tw = c.measureText(txt).width, sx = Math.min(1, 292 / tw); c.save(); c.translate(160, 57); c.scale(sx, 1); c.fillText(txt, 0, 0); c.restore(); pt.tex.needsUpdate = true; };
+  g.userData.plateMesh = pm;
+  soften(g, 0.3);
+  g.add(blobShadowMesh());
+  return g;
+}
+function blobShadowMesh() {
+  const sT = canvasTex(64, 128, (c) => { c.filter = 'blur(10px)'; c.fillStyle = 'rgba(0,0,0,0.85)'; c.fillRect(18, 16, 28, 96); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.0), new THREE.MeshBasicMaterial({ map: sT.tex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = 0.011; return m;
+}
+
+// ---------------------------------------------------------------- receipts insert (Part 4): the pad under the register
+// items: [{ d: receiptData, x, z, rot, y }] laid on a counter top, warm lamp + the booth tube. Camera is the part's.
+export function makeReceipts(items) {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020202);
+  scene.add(new THREE.HemisphereLight(0x9a948a, 0x111111, 0.35));
+  const topT = canvasTex(512, 512, (g) => { g.fillStyle = '#6e5b46'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 220; i++) { g.strokeStyle = `rgba(30,20,10,${0.06 + hash(i) * 0.1})`; g.lineWidth = 1 + hash(i + 3) * 2; g.beginPath(); const y = hash(i + 9) * 512; g.moveTo(0, y); g.bezierCurveTo(170, y + 6, 340, y - 6, 512, y + 3); g.stroke(); } for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(20,14,8,${hash(i + 5) * 0.25})`; const r = 6 + hash(i + 7) * 30; g.beginPath(); g.arc(hash(i + 1) * 512, hash(i + 2) * 512, r, 0, 7); g.fill(); } });
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(3, 2), lam(0xffffff, { map: topT.tex })); top.rotation.x = -Math.PI / 2; scene.add(top);
+  const meshes = items.map((it, i) => {
+    const tx = receiptTex({ seed: i * 7, ...it.d });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 0.2026), new THREE.MeshLambertMaterial({ map: tx.tex }));
+    m.rotation.set(-Math.PI / 2, 0, it.rot || 0); m.position.set(it.x, 0.002 + (it.y ?? i * 0.0004), it.z); scene.add(m);
+    // a faint curl shadow under each slip
+    return m;
+  });
+  const lamp = new THREE.PointLight(0xffd9a8, 3.2, 3, 1.3); lamp.position.set(-0.35, 0.75, -0.3); scene.add(lamp);
+  const tube = new THREE.PointLight(0xe8f4ee, 1.4, 4, 1.3); tube.position.set(0.4, 1.4, 0.2); scene.add(tube);
+  function update(t) { lamp.intensity = 3.2 + vnoise(t * 3, 2) * 0.15; }
+  return { scene, update, meshes };
 }
