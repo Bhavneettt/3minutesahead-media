@@ -1,0 +1,25 @@
+{
+ "id": "p7_part4",
+ "series": "PUMP 7",
+ "part": 4,
+ "voice": "am_eric",
+ "speed": 0.94,
+ "lines": [
+  {"id": "L1", "say": "That car has been coming here for a year.", "show": "That car has been coming here for a year.", "gap": 0.4},
+  {"id": "L2", "say": "I found the receipts under the register.", "show": "I found the receipts under the register.", "gap": 0.3},
+  {"id": "L3", "say": "Every night at three thirty-three. Lane four.", "show": "Every night at 3:33. Lane 4.", "gap": 0.35},
+  {"id": "L4", "say": "All signed Raju. The guy before me.", "show": "All signed Raju. The guy before me.", "gap": 0.4},
+  {"id": "L5", "say": "His last one doesn't say a lane. It says booth.", "show": "His last one doesn't say a lane. It says booth.", "gap": 0.5},
+  {"id": "L6", "say": "Tonight's was already printed. With my name.", "show": "Tonight's was already printed. With my name.", "gap": 0.5},
+  {"id": "L7", "say": "Camera two. Lane one.", "show": "Camera 2. Lane 1.", "gap": 0.3},
+  {"id": "L8", "say": "And the driver's window is coming down.", "show": "And the driver's window is coming down.", "gap": 0.0}
+ ],
+ "post": {
+  "title": "Pump 7 Part 4",
+  "caption": "That car has been coming here for a year.\nSend this to someone who drives at night.\n\nPump 7, Part 4. A horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "The window's coming down. A: look inside, or B: turn the monitor off? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part04.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part04.jpg"
+ }
+}
