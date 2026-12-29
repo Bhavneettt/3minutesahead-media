@@ -61,6 +61,7 @@ In Part 3, a figure in a muted yellow raincoat crosses the highway behind the ca
 - Sat 19 Dec: the full cut. At 60 fps and HQ bitrate, a 3-minute cut is far over GitHub's 100 MB file limit. Either host full cuts as a GitHub release asset, or encode the full cut separately at 30 fps and about 4 Mbps. Decide before 19 Dec.
 
 ## Production status
+- 2026-12-29: Owner approved Part 1 ("Pump it") and asked for Parts 2, 3 and 4 to be rendered. `post_pending_approval` renamed to `post`; Part 1 queued for 29 Dec 21:00 IST. Parts 2-4 to follow on 30 Dec, 31 Dec and 1 Jan once rendered.
 - 2026-12-27: Owner said go ahead. Set, car and Part 1 built (`pipeline/web/pump7.js`, `web/parts/p7_part1.js`, `parts/p7_part1.json`); reel `reels/p7-part01.mp4`, cover `covers/p7-part01.jpg`. Voice: `am_eric` (picked on pitch and pace, not by ear). **Part 1 is waiting for the owner's OK.** Its post copy is under `post_pending_approval`, so the nightly auto-fill skips it. Once approved, rename that key to `post` and queue it. Parts 2 to 5 are not rendered. New dates: Part 1 on the first night after approval, then one a night.
 - Part 1 as built: first line "The car in lane four isn't there."; on tape the cliffhanger is the open driver's door right behind him. The dispenser stands on the driver's side (+z), so he has his back to the car. On-screen A/B card (`TXT.ab`, `TM.ab0`) replaces the follow card.
 - 2026-12-11: Bible written. The `--quality hq` render profile was added to the pipeline and tested on a Platform 9 Part 4 segment. Nothing is rendered yet.

@@ -128,5 +128,16 @@
   "time_ist": "21:00",
   "status": "posted",
   "approved_note": "Queued 2026-12-09 under owner's 'Continue rendering everything in queue' / 'Post everyday'. Rendered and still-checked in the same session. Full cut is 2:57 / 78 MB: Camera Three's 2:38 cut took ~11 min to reach FINISHED, so create the container early."
+ },
+ "2026-12-29": {
+  "title": "Pump 7 Part 1",
+  "video_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/reels/p7-part01.mp4",
+  "cover_url": "https://raw.githubusercontent.com/Bhavneettt/3minutesahead-media/main/covers/p7-part01.jpg",
+  "caption": "The car in lane 4 isn't there.\nSend this to someone who drives at night.\n\nPump 7, Part 1. A new horror story told through a fuel station's CCTV, one part every night at 9 PM IST.\n\nOriginal fiction, AI-narrated.",
+  "first_comment": "The door's open. A: get in, or B: stay in the booth? 👇",
+  "hashtags": "#horrorstories #scarystories #creepypasta #liminalspaces #nightshift",
+  "time_ist": "21:00",
+  "status": "queued",
+  "approved_note": "owner approved Pump 7 Part 1 on 2026-12-29 ('Pump it')"
  }
 }
